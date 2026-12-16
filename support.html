@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistance — DiskDock</title>
+  <meta name="description" content="Assistance, guide de démarrage rapide et FAQ pour l'application DiskDock (iOS, iPhone Duo et iPadOS).">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="./">
+        <img src="icon.png" alt="DiskDock">
+        <span>DiskDock</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a>
+        <a href="support.html"><span data-lang="fr">Assistance</span><span data-lang="en">Support</span></a>
+        <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a>
+        <button class="lang-btn" id="langToggle" type="button">EN</button>
+      </nav>
+    </header>
+
+    <main class="prose">
+      <div data-lang="fr">
+        <div class="badge">Assistance DiskDock</div>
+        <h1>Aide &amp; Démarrage rapide</h1>
+        <p>Besoin d'aide pour connecter votre NAS Synology, un serveur WebDAV ou un bucket S3 ? Contactez le support à <a href="mailto:kenjidev@me.com">kenjidev@me.com</a>.</p>
+
+        <h2>1. Connecter un NAS Synology DSM 7</h2>
+        <ul>
+          <li>Ouvrez le menu <strong>NAS &amp; Clouds</strong> puis choisissez <strong>Ajouter une source</strong> &rarr; <strong>Synology DSM 7</strong>.</li>
+          <li>Utilisez <strong>Scanner le réseau local</strong> pour détecter automatiquement votre NAS (Bonjour), ou saisissez son adresse LAN/VPN/HTTPS (ex. <code>https://192.168.1.50:5001</code>) ou votre <strong>QuickConnect ID</strong>.</li>
+          <li>Si la double authentification (2FA) est activée sur DSM, saisissez votre code OTP à 6 chiffres et activez <strong>Se souvenir de cet appareil</strong> pour enregistrer un jeton de confiance dans le Trousseau Apple.</li>
+          <li>Si votre NAS utilise un certificat auto-signé sur votre réseau local uniquement, activez l'option dédiée dans les réglages du profil.</li>
+        </ul>
+
+        <h2>2. Connecter WebDAV, S3 ou Fichiers.app</h2>
+        <ul>
+          <li><strong>WebDAV :</strong> saisissez l'URL HTTPS de votre serveur (Synology WebDAV, Nextcloud, OwnCloud) et vos identifiants.</li>
+          <li><strong>Stockage S3 :</strong> renseignez l'endpoint HTTPS, le nom du bucket, la région ainsi que votre Access Key et Secret Key (signature AWS SigV4 effectuée localement).</li>
+          <li><strong>Fichiers.app / iCloud Drive / USB-C :</strong> importez des fichiers ou montez directement un dossier externe via le sélecteur système iOS.</li>
+        </ul>
+
+        <h2>3. Double panneau (iPad &amp; iPhone Duo), Scanner OCR et Siri</h2>
+        <ul>
+          <li><strong>Double panneau :</strong> sur iPad et iPhone Duo déplié, affichez deux sources indépendantes côte à côte et glissez-déposez vos fichiers d'un panneau à l'autre.</li>
+          <li><strong>Scanner OCR :</strong> touchez l'icône scanner pour numériser plusieurs pages en PDF recherchable et l'enregistrer directement sur le dossier NAS de votre choix.</li>
+          <li><strong>Siri &amp; Raccourcis :</strong> dites <em>"Scanner un document avec DiskDock"</em> ou <em>"Chercher dans DiskDock"</em>, et associez les actions au bouton Action ou au Centre de contrôle.</li>
+        </ul>
+
+        <h2>4. Signaler un problème</h2>
+        <p>Envoyez un e-mail à <a href="mailto:kenjidev@me.com">kenjidev@me.com</a> en précisant votre modèle d'iPhone/iPad, la version d'iOS/iPadOS, la version de DSM (ex. DSM 7.2) et le message d'erreur constaté.</p>
+      </div>
+
+      <div data-lang="en">
+        <div class="badge">DiskDock Support</div>
+        <h1>Help &amp; Quick Start</h1>
+        <p>Need help connecting your Synology NAS, WebDAV server, or S3 bucket? Contact support at <a href="mailto:kenjidev@me.com">kenjidev@me.com</a>.</p>
+
+        <h2>1. Connect a Synology DSM 7 NAS</h2>
+        <ul>
+          <li>Open the <strong>NAS &amp; Clouds</strong> hub and tap <strong>Add Source</strong> &rarr; <strong>Synology DSM 7</strong>.</li>
+          <li>Use <strong>Scan Local Network</strong> for Bonjour discovery, or enter your LAN/VPN/HTTPS address (e.g. <code>https://192.168.1.50:5001</code>) or <strong>QuickConnect ID</strong>.</li>
+          <li>If 2FA is enabled on DSM, enter your 6-digit OTP code and enable <strong>Remember this device</strong> to store a trusted device token in Apple Keychain.</li>
+          <li>If your NAS uses a self-signed TLS certificate on your local network only, enable the local LAN trust toggle on the profile.</li>
+        </ul>
+
+        <h2>2. Connect WebDAV, S3, or Files.app</h2>
+        <ul>
+          <li><strong>WebDAV:</strong> enter your HTTPS endpoint (Synology WebDAV, Nextcloud, OwnCloud) and credentials.</li>
+          <li><strong>S3 Storage:</strong> enter the HTTPS endpoint, bucket name, region, Access Key, and Secret Key (AWS SigV4 signing runs locally).</li>
+          <li><strong>Files.app / iCloud Drive / USB-C:</strong> import files or mount an external folder via the native iOS document picker.</li>
+        </ul>
+
+        <h2>3. Dual-Pane (iPad &amp; Foldable Duo), OCR Scanner &amp; Siri</h2>
+        <ul>
+          <li><strong>Dual-Pane:</strong> on iPad and unfolded dual-screen devices, browse two sources side by side and drag and drop files between panes.</li>
+          <li><strong>OCR Scanner:</strong> tap the scanner button to capture multi-page searchable PDFs and save them straight to any NAS folder.</li>
+          <li><strong>Siri &amp; Shortcuts:</strong> ask Siri to scan a document or search in DiskDock, or assign DiskDock actions to the Action Button.</li>
+        </ul>
+
+        <h2>4. Report an Issue</h2>
+        <p>Email <a href="mailto:kenjidev@me.com">kenjidev@me.com</a> with your device model, iOS/iPadOS version, DSM version, and steps to reproduce the issue.</p>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 DevProjects — DiskDock. <a href="./"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a> · <a href="privacy.html"><span data-lang="fr">Politique de confidentialité</span><span data-lang="en">Privacy Policy</span></a></p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('langToggle');
+      var stored = localStorage.getItem('dd-lang');
+      if (stored === 'en' || (!stored && navigator.language && navigator.language.toLowerCase().startsWith('en'))) {
+        document.body.classList.add('lang-en');
+        btn.textContent = 'FR';
+      }
+      btn.addEventListener('click', function () {
+        var isEn = document.body.classList.toggle('lang-en');
+        localStorage.setItem('dd-lang', isEn ? 'en' : 'fr');
+        btn.textContent = isEn ? 'FR' : 'EN';
+      });
+    })();
+  </script>
+</body>
+</html>

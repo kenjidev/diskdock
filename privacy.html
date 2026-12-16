@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Politique de confidentialité — DiskDock</title>
+  <meta name="description" content="Politique de confidentialité de l'application DiskDock pour iOS et iPadOS : zéro collecte de données, traitement 100 % local.">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="./">
+        <img src="icon.png" alt="DiskDock">
+        <span>DiskDock</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a>
+        <a href="support.html"><span data-lang="fr">Assistance</span><span data-lang="en">Support</span></a>
+        <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a>
+        <button class="lang-btn" id="langToggle" type="button">EN</button>
+      </nav>
+    </header>
+
+    <main class="prose">
+      <div data-lang="fr">
+        <div class="badge">Dernière mise à jour : 16 décembre 2026</div>
+        <h1>Politique de confidentialité de DiskDock</h1>
+        <div class="callout">
+          <strong>En résumé :</strong> DiskDock ne collecte, ne stocke sur un serveur tiers, ne vend et ne partage aucune donnée personnelle. Tous vos fichiers et identifiants restent exclusivement entre votre appareil Apple et vos propres serveurs ou stockages.
+        </div>
+
+        <h2>1. Données collectées</h2>
+        <p>DiskDock n'intègre aucun SDK publicitaire, aucun traceur comportemental, aucun outil d'analytique tiers et aucun compte utilisateur propriétaire. L'éditeur (DevProjects) n'a jamais accès à vos fichiers, adresses de NAS, mots de passe ou requêtes de recherche.</p>
+
+        <h2>2. Connexions réseau directes</h2>
+        <ul>
+          <li><strong>NAS Synology DSM 7, serveurs WebDAV et stockages compatibles S3 :</strong> les connexions sont établies directement depuis votre iPhone ou iPad vers les adresses que vous configurez.</li>
+          <li><strong>Synology QuickConnect (optionnel) :</strong> uniquement lorsque vous choisissez de saisir un identifiant QuickConnect, DiskDock interroge le service officiel de résolution Synology (<code>global.quickconnect.to</code>) afin de découvrir l'adresse directe de votre NAS.</li>
+          <li><strong>Réseau local (Bonjour) :</strong> utilisé uniquement pour détecter vos NAS sur le réseau Wi-Fi local lorsque vous lancez un scan réseau.</li>
+        </ul>
+
+        <h2>3. Stockage local et sécurité</h2>
+        <ul>
+          <li>Vos mots de passe, jetons 2FA d'appareil de confiance et clés API S3 sont enregistrés localement dans le <strong>Trousseau Apple (Keychain)</strong> protégé par le matériel de l'appareil.</li>
+          <li>L'index de recherche local (SQLite FTS5) et les fichiers épinglés hors-ligne sont stockés uniquement dans le conteneur chiffré de votre appareil.</li>
+          <li>Face ID et Touch ID sont évalués exclusivement par iOS/iPadOS via <code>LocalAuthentication</code> ; aucune donnée biométrique n'est lue ni stockée par DiskDock.</li>
+        </ul>
+
+        <h2>4. Caméra, Photothèque, OCR et Apple Intelligence</h2>
+        <ul>
+          <li><strong>Caméra :</strong> utilisée uniquement à votre demande pour numériser des documents en PDF.</li>
+          <li><strong>Photothèque :</strong> utilisée uniquement lorsque vous importez ou enregistrez explicitement des photos ou vidéos vers ou depuis votre NAS.</li>
+          <li><strong>OCR (Vision) et Apple Intelligence (FoundationModels) :</strong> la reconnaissance de texte, le classement suggéré et les résumés de documents s'exécutent intégralement sur votre appareil, sans aucun envoi vers un cloud externe.</li>
+        </ul>
+
+        <h2>5. Vos droits et contact</h2>
+        <p>Comme aucune donnée n'est collectée par l'éditeur, la suppression de l'application sur votre appareil efface immédiatement l'ensemble de l'index et des réglages locaux. Pour toute question relative à la confidentialité, contactez <a href="mailto:kenjidev@me.com">kenjidev@me.com</a>.</p>
+      </div>
+
+      <div data-lang="en">
+        <div class="badge">Last updated: December 16, 2026</div>
+        <h1>DiskDock Privacy Policy</h1>
+        <div class="callout">
+          <strong>Summary:</strong> DiskDock does not collect, transmit to third-party servers, sell, or share any personal data. All files and credentials remain strictly between your Apple device and the servers or storage providers you configure.
+        </div>
+
+        <h2>1. Data Collection</h2>
+        <p>DiskDock contains no advertising SDKs, no third-party analytics, no tracking identifiers, and no proprietary cloud account. The developer (DevProjects) never receives access to your files, server addresses, credentials, or search history.</p>
+
+        <h2>2. Direct Network Connections</h2>
+        <ul>
+          <li><strong>Synology DSM 7 NAS, WebDAV, and S3-compatible storage:</strong> connections go directly from your iPhone or iPad to the endpoints you enter.</li>
+          <li><strong>Synology QuickConnect (optional):</strong> only when you explicitly enter a QuickConnect ID does DiskDock contact Synology's official resolver (<code>global.quickconnect.to</code>) to locate your NAS endpoints.</li>
+          <li><strong>Local Network (Bonjour):</strong> used solely to discover NAS devices on your local Wi-Fi network when you trigger a LAN scan.</li>
+        </ul>
+
+        <h2>3. Local Storage &amp; Security</h2>
+        <ul>
+          <li>Passwords, trusted 2FA device tokens, and S3 secret keys are stored locally in the hardware-backed <strong>Apple Keychain</strong>.</li>
+          <li>Offline pinned files and the local full-text search index (SQLite FTS5) stay inside the encrypted local app container.</li>
+          <li>Face ID and Touch ID authentication is handled entirely by iOS/iPadOS via <code>LocalAuthentication</code>; DiskDock never accesses biometric data.</li>
+        </ul>
+
+        <h2>4. Camera, Photos, OCR &amp; Apple Intelligence</h2>
+        <ul>
+          <li><strong>Camera:</strong> accessed only when you choose to scan paper documents into PDF files.</li>
+          <li><strong>Photo Library:</strong> accessed only when you explicitly upload photos/videos to your NAS or save media to your library.</li>
+          <li><strong>OCR (Vision) &amp; Apple Intelligence (FoundationModels):</strong> text recognition, smart naming, and document summaries run 100% on-device with no external cloud processing.</li>
+        </ul>
+
+        <h2>5. Contact</h2>
+        <p>Because no data is collected by the developer, deleting DiskDock removes all local caches and settings from your device. For any privacy inquiry, contact <a href="mailto:kenjidev@me.com">kenjidev@me.com</a>.</p>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 DevProjects — DiskDock. <a href="./"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a> · <a href="support.html"><span data-lang="fr">Assistance</span><span data-lang="en">Support</span></a></p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('langToggle');
+      var stored = localStorage.getItem('dd-lang');
+      if (stored === 'en' || (!stored && navigator.language && navigator.language.toLowerCase().startsWith('en'))) {
+        document.body.classList.add('lang-en');
+        btn.textContent = 'FR';
+      }
+      btn.addEventListener('click', function () {
+        var isEn = document.body.classList.toggle('lang-en');
+        localStorage.setItem('dd-lang', isEn ? 'en' : 'fr');
+        btn.textContent = isEn ? 'FR' : 'EN';
+      });
+    })();
+  </script>
+</body>
+</html>
