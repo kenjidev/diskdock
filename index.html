@@ -1,130 +1,192 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DiskDock — Gestionnaire de fichiers local et multi-NAS pour iPhone, iPhone Duo et iPad</title>
-  <meta name="description" content="Gérez vos fichiers locaux, vos NAS Synology, QNAP, UGREEN, WebDAV et S3, vos PDF annotés, photos, audios, vidéos, BD, coffre privé chiffré et transfert Wi-Fi local avec DiskDock.">
-  <link rel="icon" type="image/png" href="icon.png">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DiskDock | Gestionnaire de fichiers pour iPhone et iPad</title>
+<meta name="description" content="DiskDock est un gestionnaire de fichiers pour iPhone et iPad : dossiers locaux, scanner PDF, annotations, photos, BD et emplacements distants en option.">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="wrap">
-    <header class="nav">
-      <a class="brand" href="./">
-        <img src="icon.png" alt="DiskDock">
-        <span>DiskDock</span>
-      </a>
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="./" aria-current="page"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a>
-        <a href="support.html"><span data-lang="fr">Assistance</span><span data-lang="en">Support</span></a>
-        <a href="accessibility.html"><span data-lang="fr">Accessibilité</span><span data-lang="en">Accessibility</span></a>
-        <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a>
-        <button class="lang-btn" id="langToggle" type="button" aria-label="Changer de langue">EN</button>
-      </nav>
-    </header>
+<body class="home" data-page="home" data-title-fr="DiskDock | Gestionnaire de fichiers pour iPhone et iPad" data-title-en="DiskDock | File manager for iPhone and iPad">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 4-6 16 0 20 6-4 6-16 0-20Z"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 7q0-3 3-3h4l3 3h7q3 0 3 3v8q0 2-3 2H5q-3 0-3-3V7Zm0 3h20"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5.5 5.5"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 6v11m-5-5 5 5 5-5M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.7 7 .9-5 5 1.3 7-6.3-3.3-6.3 3.3 1.3-7-5-5 7-.9z"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M10 17V6L21 3v12M10 9l11-3M10 17a3.7 3 0 1 1-7.4 0 3.7 3 0 0 1 7.4 0M21 15a3.7 3 0 1 1-7.4 0 3.7 3 0 0 1 7.4 0"/></symbol>
+<symbol id="i-panel" viewBox="0 0 24 24"><path d="M5 4h14q3 0 3 3v10q0 3-3 3H5q-3 0-3-3V7q0-3 3-3ZM9 4v16M5 8h1m-1 3h1"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 3h4.5q1.5 0 1.5 1.5v4Q10 10 8.5 10H4.4Q3 10 3 8.5v-4Q3 3 4 3Zm11 0h4.5Q21 3 21 4.5v4q0 1.5-1.5 1.5h-4.1Q14 10 14 8.5v-4Q14 3 15 3ZM4 14h4.5q1.5 0 1.5 1.5v4Q10 21 8.5 21H4.4Q3 21 3 19.5v-4Q3 14 4 14Zm11 0h4.5q1.5 0 1.5 1.5v4q0 1.5-1.5 1.5h-4.1Q14 21 14 19.5v-4q0-1.5 1-1.5Z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 7.3v.2M10.5 11H12v5h1.5m-3 0h2"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><path d="M5 3.5h14q3 0 3 3v11q0 3-3 3H5q-3 0-3-3v-11q0-3 3-3ZM2 17l5-5 3.5 3.5 6-7 5.5 6M10 8a1.6 1.6 0 1 1-3.2 0A1.6 1.6 0 1 1 10 8Z"/></symbol>
+<symbol id="i-recent" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2.5"/></symbol>
+<symbol id="i-new" viewBox="0 0 24 24"><path d="M2 7q0-3 3-3h4l3 3h7q3 0 3 3v8q0 2-3 2H5q-3 0-3-3V7Zm7.3 6.5h5.4M12 10.8v5.4"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 2-2h6l6 6v12a2 2 0 0 1-2 2H7q-2 0-2-2Zm8-2v6h6M9 13h6m-6 4h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M3 8V6q0-2 2-2h5l3 3h6q2 0 2 2v9q0 2-2 2H5q-2 0-2-2v-1M2 13h12m-4-4 4 4-4 4"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 14V5a1.6 1.6 0 0 1 3.2 0v6-3a1.6 1.6 0 0 1 3.2 0v4-2a1.6 1.6 0 0 1 3.2 0v3-1a1.6 1.6 0 0 1 3.2 0v4q0 5-4.8 6h-3q-3 0-6-4l-3.3-5.3c-1-2 1-3.3 2-2Z"/></symbol>
+<linearGradient id="top" x2="0" y2="1"><stop stop-color="#57c4ff"/><stop offset="1" stop-color="#1472e8"/></linearGradient>
+<linearGradient id="face" x2=".12" y2="1"><stop stop-color="#ade5ff"/><stop offset=".14" stop-color="#96dcff"/><stop offset=".7" stop-color="#57b9ff"/><stop offset="1" stop-color="#3c9bfb"/></linearGradient>
+<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#e4faff"/><stop offset="1" stop-color="#1274cb"/></linearGradient>
+<symbol id="folder-art" viewBox="0 0 128 106">
+<path fill="url(#top)" stroke="#2082d8" stroke-opacity=".45" d="M3 16Q3 5 14 5H43C51 5 52 15 61 15H115Q125 15 125 25V91Q125 101 115 101H13Q3 101 3 91Z"/>
+<path d="M4 18Q4 6 14 6H42C51 6 52 16 61 16H115Q124 16 124 25" stroke="#fff9" stroke-width="1.5" fill="none"/>
+<rect x="7" y="23" width="114" height="54" rx="6" fill="#227be0"/><rect x="7" y="21" width="114" height="54" rx="6" fill="#d9e7f2"/>
+<rect x="9" y="24" width="110" height="55" rx="5" fill="#ffffff"/>
+<rect x="3" y="28" width="122" height="73" rx="10" fill="url(#face)" stroke="url(#rim)" stroke-width="1.1"/>
+<path d="M4 43v-5q0-9 10-9h100q10 0 10 9v5" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.4"/>
+</symbol>
+</defs></svg>
 
-    <section class="hero">
-      <img class="hero-icon" src="icon.png" alt="Icône DiskDock">
-      <div class="hero-copy">
-        <div class="badge">iOS 26+ · iPadOS 26+ · 50 langues</div>
-        <h1 data-lang="fr">Tous vos fichiers locaux et vos serveurs NAS, réunis dans une app native.</h1>
-        <h1 data-lang="en">All your local files and NAS servers together in one native app.</h1>
-        <p class="lead" data-lang="fr">Utilisable immédiatement sur iPhone, iPhone Duo et iPad — même sans NAS. Classez vos documents locaux, connectez Synology, QNAP, UGREEN, WebDAV et S3, annotez vos PDF, lisez vos BD et protégez vos documents sensibles dans un coffre privé chiffré.</p>
-        <p class="lead" data-lang="en">Ready out of the box on iPhone, iPhone Duo, and iPad — even without a NAS. Organize local files, connect Synology, QNAP, UGREEN, WebDAV, and S3, annotate PDFs, read comics, and protect sensitive items in an encrypted Private Vault.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="support.html"><span data-lang="fr">Guide &amp; Assistance</span><span data-lang="en">Guide &amp; Support</span></a>
-          <a class="btn btn-secondary" href="accessibility.html"><span data-lang="fr">Accessibilité</span><span data-lang="en">Accessibility</span></a>
-          <a class="btn btn-secondary" href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy Policy</span></a>
-        </div>
-      </div>
-    </section>
+<a class="skip" href="#content"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
 
-    <section class="grid">
-      <article class="card">
-        <h3 data-lang="fr">Fichiers locaux, iCloud Drive &amp; supports externes</h3>
-        <h3 data-lang="en">Local Files, iCloud Drive &amp; External Drives</h3>
-        <p data-lang="fr">Démarrez sans serveur dans votre espace "Sur mon iPhone" / "Sur mon iPad" avec dossiers prêts à l'emploi (Imports, Scans, Téléchargements), importez depuis Fichiers, Photos, l'extension Partager ou Safari, et branchez vos clés USB, SSD ou cartes SD compatibles.</p>
-        <p data-lang="en">Start without any server in "On My iPhone" / "On My iPad" with ready-to-use folders (Imports, Scans, Downloads), import from Files, Photos, the Share Extension, or Safari, and browse supported USB drives, SSDs, or SD cards.</p>
-      </article>
-      <article class="card">
-        <h3 data-lang="fr">Multi-NAS : Synology, QNAP, UGREEN, WebDAV &amp; S3</h3>
-        <h3 data-lang="en">Multi-NAS: Synology, QNAP, UGREEN, WebDAV &amp; S3</h3>
-        <p data-lang="fr">Client Synology DSM 7 natif (LAN, VPN, HTTPS, QuickConnect optionnel, 2FA, découverte Bonjour, Wake-on-LAN, Download Station en option), profils guidés QNAP / UGREEN / WebDAV HTTPS, et stockage compatible S3 avec signature AWS SigV4 sur l'appareil.</p>
-        <p data-lang="en">Native Synology DSM 7 client (LAN, VPN, HTTPS, optional QuickConnect, 2FA, Bonjour discovery, Wake-on-LAN, optional Download Station), guided QNAP / UGREEN / HTTPS WebDAV presets, and S3-compatible storage with on-device AWS SigV4 signing.</p>
-      </article>
-      <article class="card">
-        <h3 data-lang="fr">Double panneau adaptatif (iPhone Duo &amp; iPad)</h3>
-        <h3 data-lang="en">Adaptive Dual-Pane (iPhone Duo &amp; iPad)</h3>
-        <p data-lang="fr">Dépliez votre iPhone Duo ou ouvrez DiskDock sur iPad pour naviguer dans deux emplacements côte à côte, glisser-déposer vos fichiers et vérifier leur intégrité avant toute suppression lors d'un déplacement entre sources.</p>
-        <p data-lang="en">Unfold iPhone Duo or open DiskDock on iPad to browse two locations side by side, drag and drop files, and verify integrity before removing originals during cross-source moves.</p>
-      </article>
-      <article class="card">
-        <h3 data-lang="fr">Scanner OCR nettoyé &amp; Annotateur PDF</h3>
-        <h3 data-lang="en">Auto-Clean OCR Scanner &amp; PDF Annotator</h3>
-        <p data-lang="fr">Numérisez avec recadrage, redressement, nettoyage automatique sur l'appareil et couche OCR multilingue recherchable (Vision). Ouvrez vos PDF dans le lecteur intégré pour chercher, dessiner ou écrire (doigt ou Apple Pencil), surligner, commenter et enregistrer de manière fiable.</p>
-        <p data-lang="en">Scan with on-device auto-crop, deskew, cleanup filters, and a searchable multilingual Vision OCR layer. Open PDFs in the built-in viewer to search, draw or write (finger or Apple Pencil), highlight, annotate, and save reliably.</p>
-      </article>
-      <article class="card">
-        <h3 data-lang="fr">Photos, Audio, Vidéo PiP &amp; Lecteur BD / Manga</h3>
-        <h3 data-lang="en">Photos, Audio, PiP Video &amp; Comic / Manga Reader</h3>
-        <p data-lang="fr">Galerie photo fluide, lecteur audio en arrière-plan, vidéo native avec sous-titres et image dans l'image (PiP), et bibliothèque BD/Manga intégrée (CBZ, CBR non compressés, PDF, Komga et OPDS) avec mode manga, double page, défilement vertical, case par case, dossiers personnalisés et métadonnées ComicInfo.</p>
-        <p data-lang="en">Smooth photo gallery, background audio player, native video with subtitles and Picture in Picture (PiP), and a built-in comic/manga library (CBZ, uncompressed CBR, PDF, Komga, and OPDS) with manga RTL mode, spreads, vertical scroll, panel-by-panel view, custom folders, and ComicInfo metadata.</p>
-      </article>
-      <article class="card">
-        <h3 data-lang="fr">Coffre privé chiffré &amp; Sauvegarde chiffrée</h3>
-        <h3 data-lang="en">Encrypted Private Vault &amp; Settings Backup</h3>
-        <p data-lang="fr">Protégez vos documents sensibles et notes confidentielles dans un coffre AES-GCM isolé sur l'appareil (clé protégée par le trousseau biométrique, exclu des widgets, de Siri, de Handoff et du transfert Wi-Fi), et exportez vos réglages dans une sauvegarde chiffrée par phrase secrète (hors mots de passe et clés).</p>
-        <p data-lang="en">Protect sensitive files and private notes in an isolated on-device AES-GCM vault (biometric Keychain master key, excluded from widgets, Siri, Handoff, and Wi-Fi Transfer), and export settings to a passphrase-encrypted backup (excluding passwords and secret keys).</p>
-      </article>
-      <article class="card">
-        <h3 data-lang="fr">Partage unifié, Impression &amp; Transfert Wi-Fi ponctuel</h3>
-        <h3 data-lang="en">Unified Share, Print &amp; Opt-In Wi-Fi Transfer</h3>
-        <p data-lang="fr">Partagez et imprimez depuis n'importe quel écran sans dupliquer les gros fichiers en mémoire. Activez ponctuellement le transfert Wi-Fi local (désactivé par défaut) avec code temporaire à 6 chiffres et validation manuelle dans l'app pour échanger depuis un navigateur sur votre réseau de confiance.</p>
-        <p data-lang="en">Share and print from any screen without loading large files into RAM. Turn on temporary local Wi-Fi Transfer on demand (off by default) with a one-time 6-digit code and explicit in-app approval to transfer from a desktop browser on a trusted network.</p>
-      </article>
-      <article class="card">
-        <h3 data-lang="fr">Écosystème Apple, Accessibilité &amp; 50 langues</h3>
-        <h3 data-lang="en">Apple Ecosystem, Accessibility &amp; 50 Languages</h3>
-        <p data-lang="fr">Widgets, centre de contrôle, Live Activities, Siri, Handoff, actions rapides sur l'icône, relais de notifications vers Apple Watch jumelée, prise en charge VoiceOver, Dynamic Type et RTL dans 50 langues et variantes régionales. <a href="accessibility.html">Détails d'accessibilité</a>.</p>
-        <p data-lang="en">Widgets, Control Center, Live Activities, Siri, Handoff, Home Screen Quick Actions, paired Apple Watch notification relay, VoiceOver, Dynamic Type, and RTL support across 50 languages and regional variants. <a href="accessibility.html">Accessibility details</a>.</p>
-      </article>
-    </section>
+<div class="landscape" aria-hidden="true">
+<img id="photo12" src="assets/photos/photo12.jpg" alt="" class="active" fetchpriority="high">
+<img id="photo11" data-src="assets/photos/photo11.jpg" alt="" decoding="async">
+<img id="photo6" data-src="assets/photos/photo6.jpg" alt="" decoding="async">
+<img id="photo0" data-src="assets/photos/photo0.jpg" alt="" decoding="async">
+<img id="photo14" data-src="assets/photos/photo14.jpg" alt="" decoding="async">
+<img id="photo9" data-src="assets/photos/photo9.jpg" alt="" decoding="async">
+<img id="photo17" data-src="assets/photos/photo17.jpg" alt="" decoding="async">
+<img id="photo20" data-src="assets/photos/photo20.jpg" alt="" decoding="async">
+<img id="photo19" data-src="assets/photos/photo19.jpg" alt="" decoding="async">
+<img id="photo3" data-src="assets/photos/photo3.jpg" alt="" decoding="async">
+</div>
 
-    <section class="card">
-      <h2 data-lang="fr">Version gratuite et DiskDock Pro</h2>
-      <h2 data-lang="en">Free Version and DiskDock Pro</h2>
-      <p data-lang="fr">DiskDock est utilisable gratuitement sans publicité pour gérer tous vos fichiers locaux, connecter un NAS Synology DSM 7 (LAN, VPN, QuickConnect, 2FA, Face ID), utiliser les lecteurs intégrés (PDF annoté, photos, audio, vidéo native, lecteur BD standard pour CBZ et CBR non compressés) et réaliser 3 scans OCR. L'achat intégré facultatif <strong>DiskDock Pro (achat unique 5,99 EUR au lancement, sans abonnement, tarif local affiché dans l'App Store)</strong> ajoute le multi-NAS illimité, QNAP/UGREEN/WebDAV, S3, la synchronisation hors ligne, le double panneau adaptatif, l'OCR illimité, les fonctions avancées BD / Komga / OPDS et les résumés locaux Apple Intelligence. Avec le Partage familial activé (jusqu'à 6 personnes), seule la licence Pro est partagée ; vos identifiants et vos fichiers restent strictement personnels.</p>
-      <p data-lang="en">DiskDock is free with zero ads for full on-device file management, one Synology DSM 7 NAS (LAN, VPN, QuickConnect, 2FA, Face ID), built-in viewers (annotated PDF, photos, audio, native video, standard CBZ and uncompressed CBR comic reader), and 3 OCR scans. The optional <strong>DiskDock Pro one-time purchase (5.99 EUR at launch, no subscription; local price shown in the App Store)</strong> unlocks unlimited multi-NAS, QNAP/UGREEN/WebDAV, S3, offline sync, adaptive dual-pane, unlimited OCR, advanced comic / Komga / OPDS features, and on-device Apple Intelligence summaries. With Family Sharing enabled (up to 6 people), only the Pro license is shared; your credentials and files stay strictly private.</p>
-    </section>
+<header>
+<nav class="wrap" data-label="Navigation principale|Main navigation" aria-label="Navigation principale">
+<a class="brand" href="#accueil" aria-label="DiskDock">
+<svg width="48" height="42" viewBox="0 0 52 44" fill="none" aria-hidden="true"><path fill="currentColor" d="M3 9a5 5 0 0 1 5-5h10c5 0 5 6 10 6h13a5 5 0 0 1 5 5H19c-6 0-7.5 2-9 6L3 37Z"/><path fill="currentColor" d="M6 39 14 21q1-3 5-3h26q6 0 4 5l-5 12q-1 4-6 4Z"/></svg>
+<span>DiskDock</span>
+</a>
+<div id="navlinks">
+<a href="#appli"><span lang="fr">L'app</span><span lang="en">Overview</span></a>
+<a href="support.html"><span lang="fr">Guide</span><span lang="en">Guide</span></a>
+<a href="accessibility.html"><span lang="fr">Accessibilité</span><span lang="en">Accessibility</span></a>
+<a href="privacy.html"><span lang="fr">Confidentialité</span><span lang="en">Privacy</span></a>
+</div>
+<div class="tools">
+<button id="theme" class="icon" data-label="Mode sombre|Dark mode" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-moon"/></svg></button>
+<button id="lang" type="button" aria-label="Switch to English"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg><span lang="fr">EN</span><span lang="en">FR</span></button>
+<button id="menu" class="icon" data-label="Menu|Menu" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+</div>
+</nav>
+</header>
 
-    <section class="card">
-      <h2 data-lang="fr">Contact &amp; Assistance</h2>
-      <h2 data-lang="en">Contact &amp; Support</h2>
-      <p data-lang="fr">Une question, un besoin d'aide ou un retour sur DiskDock ? Écrivez à <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a> ou consultez la <a href="support.html">page d'assistance</a>.</p>
-      <p data-lang="en">Questions, help requests, or feedback about DiskDock? Email <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a> or visit the <a href="support.html">support page</a>.</p>
-    </section>
+<main id="content" tabindex="-1">
+<section data-view="accueil" class="stage">
+<div class="title">
+<h1>DiskDock</h1>
+<p><span lang="fr">Gestionnaire de fichiers pour iPhone et iPad</span><span lang="en">File manager for iPhone and iPad</span></p>
+</div>
+<div class="hero">
+<section class="explorer" data-label="Démonstration interactive|Interactive demo" aria-label="Démonstration interactive">
+<aside id="side">
+<div class="side-head">
+<strong><span lang="fr">Parcourir</span><span lang="en">Browse</span></strong>
+<button id="hide" class="icon" data-label="Masquer le volet|Hide sidebar" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-panel"/></svg></button>
+</div>
+<button type="button" data-cat="root"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-folder"/></svg><span lang="fr">Mes fichiers</span><span lang="en">My files</span></button>
+<button type="button" data-cat="recent"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-recent"/></svg><span lang="fr">Récents</span><span lang="en">Recents</span></button>
+<button type="button" data-cat="favorites"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg><span lang="fr">Favoris</span><span lang="en">Favorites</span></button>
+<button type="button" data-cat="offline"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg><span lang="fr">Hors ligne</span><span lang="en">Offline</span></button>
+<div class="sub"><span lang="fr">Catégories</span><span lang="en">Categories</span></div>
+<button type="button" data-cat="photos"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-img"/></svg><span lang="fr">Photos</span><span lang="en">Photos</span></button>
+<button type="button" data-cat="docs"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-file"/></svg><span lang="fr">Documents</span><span lang="en">Documents</span></button>
+<button type="button" data-cat="songs"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-music"/></svg><span lang="fr">Audio</span><span lang="en">Audio</span></button>
+</aside>
+<div id="work">
+<div class="bar">
+<button id="show" class="icon" data-label="Afficher le volet|Show sidebar" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-panel"/></svg></button>
+<button id="back" class="icon" data-label="Retour|Back" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left"/></svg></button>
+<h2 id="heading" tabindex="-1">Mes fichiers</h2>
+<div class="actions">
+<button id="create" class="icon" data-label="Nouveau dossier|New folder" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-new"/></svg></button>
+<div class="picker">
+<button id="grid" class="icon" data-label="Grille|Grid" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-grid"/></svg></button>
+<button id="list" class="icon" data-label="Liste|List" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-list"/></svg></button>
+</div>
+<button id="searchBtn" class="icon" data-label="Rechercher|Search" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg></button>
+</div>
+</div>
+<div id="find" hidden>
+<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg>
+<input type="search" autocomplete="off" id="search" data-label="Rechercher dans tous les dossiers|Search all folders">
+<button id="dismiss" class="icon" data-label="Fermer la recherche|Close search" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+</div>
+<div class="filebox" id="box"><div id="files"></div></div>
+<div class="status">
+<span id="count" aria-live="polite"></span>
+<button id="reset" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-reset"/></svg><span lang="fr">Réinitialiser</span><span lang="en">Reset</span></button>
+</div>
+</div>
+</section>
+<div class="caption">
+<button id="help" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-hand"/></svg><span lang="fr">Démo interactive</span><span lang="en">Interactive demo</span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-info"/></svg></button>
+<div class="wallbar">
+<button id="wall" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-img"/></svg><span id="wallname"></span></button>
+<button id="previous" class="icon" data-label="Fond précédent|Previous background" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left"/></svg></button>
+<button id="next" class="icon" data-label="Fond suivant|Next background" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></button>
+</div>
+</div>
+</div>
+</section>
 
-    <footer>
-      <p>&copy; 2026 kenjidev — DiskDock. <a href="support.html"><span data-lang="fr">Assistance</span><span data-lang="en">Support</span></a> · <a href="accessibility.html"><span data-lang="fr">Accessibilité</span><span data-lang="en">Accessibility</span></a> · <a href="privacy.html"><span data-lang="fr">Politique de confidentialité</span><span data-lang="en">Privacy Policy</span></a></p>
-    </footer>
-  </div>
-  <script>
-    (function () {
-      var btn = document.getElementById('langToggle');
-      var stored = localStorage.getItem('dd-lang');
-      if (stored === 'en' || (!stored && navigator.language && navigator.language.toLowerCase().startsWith('en'))) {
-        document.body.classList.add('lang-en');
-        document.documentElement.lang = 'en';
-        btn.textContent = 'FR';
-      }
-      btn.addEventListener('click', function () {
-        var isEn = document.body.classList.toggle('lang-en');
-        localStorage.setItem('dd-lang', isEn ? 'en' : 'fr');
-        document.documentElement.lang = isEn ? 'en' : 'fr';
-        btn.textContent = isEn ? 'FR' : 'EN';
-      });
-    })();
-  </script>
+<article class="inside product" data-view="appli" hidden>
+<a class="back" href="#accueil"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg><span lang="fr">Revenir à la démo</span><span lang="en">Back to the demo</span></a>
+<h1><span lang="fr">DiskDock sur iPhone et iPad</span><span lang="en">DiskDock for iPhone and iPad</span></h1>
+<p class="intro"><span lang="fr">Un billet reçu par mail, une photo du quai et le plan de la ville peuvent partager le même dossier. Vous choisissez où le garder.</span><span lang="en">A ticket from your inbox, a photo of the platform and a city map can go in the same folder. You choose where to keep it.</span></p>
+<div class="spread">
+<img src="assets/photos/photo14.jpg" loading="lazy" decoding="async" alt="">
+<div>
+<h2><span lang="fr">Avant le départ</span><span lang="en">Before leaving</span></h2>
+<p><span lang="fr">Créez un dossier sur l'appareil et importez vos billets depuis Fichiers. Pour un document resté sur un serveur, gardez une copie hors ligne et ouvrez-la avant de partir.</span><span lang="en">Create a folder on your device and import your tickets from Files. If a document is on a server, keep an offline copy and check that it opens before leaving.</span></p>
+<a class="textlink" href="support.html#demarrer"><span lang="fr">Créer un dossier</span><span lang="en">Create a folder</span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+</div>
+</div>
+<h2><span lang="fr">Dans le train</span><span lang="en">On the train</span></h2>
+<p><span lang="fr">Annotez le plan en PDF et partagez une copie avec vos proches. Ouvrez une BD et reprenez la lecture à la dernière page lue.</span><span lang="en">Mark up the PDF map and share a copy. Open a comic and pick up where you left off.</span></p>
+<a class="textlink" href="support.html#medias"><span lang="fr">Formats de lecture</span><span lang="en">Supported formats</span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+<h2><span lang="fr">Au retour</span><span lang="en">Back home</span></h2>
+<p><span lang="fr">Rassemblez vos photos et vos reçus sur l'iPad. Si vous avez un serveur à la maison, ajoutez-le à vos emplacements pour y ranger une copie.</span><span lang="en">Gather your photos and receipts on iPad. If you have a home server, add it as a location to keep a copy there.</span></p>
+<a class="textlink" href="support.html#emplacements"><span lang="fr">Ajouter un emplacement</span><span lang="en">Add a location</span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+<h2><span lang="fr">Gratuit et Pro</span><span lang="en">Free and Pro</span></h2>
+<p><span lang="fr">La gestion locale est gratuite. Un achat unique facultatif débloque DiskDock Pro, avec le double panneau sur iPad, plusieurs serveurs et les scans avec reconnaissance de texte sans limite de nombre. Le prix s'affiche dans l'app avant l'achat.</span><span lang="en">Local file management is free. An optional one-time purchase unlocks DiskDock Pro, including dual panes on iPad, multiple servers and unlimited scans with text recognition. The app displays the price before purchase.</span></p>
+<p><span lang="fr">Nécessite iOS 26 ou iPadOS 26 au minimum.</span><span lang="en">Requires iOS 26 or iPadOS 26 or later.</span></p>
+<a class="textlink" href="support.html#pro"><span lang="fr">Restaurer un achat</span><span lang="en">Restore a purchase</span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+</article>
+</main>
+
+<footer class="wrap">
+<span>© 2026 kenjidev</span>
+<a href="#appli"><span lang="fr">Découvrir DiskDock</span><span lang="en">Explore DiskDock</span></a>
+<a href="support.html"><span lang="fr">Guide</span><span lang="en">Guide</span></a>
+<a href="accessibility.html"><span lang="fr">Accessibilité</span><span lang="en">Accessibility</span></a>
+<a href="privacy.html"><span lang="fr">Confidentialité</span><span lang="en">Privacy</span></a>
+<button id="credits" type="button">Photos</button>
+</footer>
+
+<dialog id="dialog" aria-labelledby="modalName">
+<header>
+<h2 id="modalName"></h2>
+<button id="close" class="icon" data-label="Fermer|Close" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+</header>
+<div id="panel"></div>
+</dialog>
+<div class="notice" role="status"></div>
+
+<script src="site.js" defer></script>
 </body>
 </html>

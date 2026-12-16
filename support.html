@@ -1,147 +1,127 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Assistance — DiskDock</title>
-  <meta name="description" content="Assistance, guide de démarrage rapide, coffre privé, sauvegarde chiffrée, transfert Wi-Fi, accessibilité et FAQ pour l'application DiskDock sur iPhone, iPhone Duo et iPad.">
-  <link rel="icon" type="image/png" href="icon.png">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DiskDock | Guide et assistance</title>
+<meta name="description" content="Guide d'utilisation et assistance DiskDock : dossiers locaux, recherche, scanner PDF, copies hors ligne, iPad, coffre privé et emplacements distants.">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="wrap">
-    <header class="nav">
-      <a class="brand" href="./">
-        <img src="icon.png" alt="DiskDock">
-        <span>DiskDock</span>
-      </a>
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="./"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a>
-        <a href="support.html" aria-current="page"><span data-lang="fr">Assistance</span><span data-lang="en">Support</span></a>
-        <a href="accessibility.html"><span data-lang="fr">Accessibilité</span><span data-lang="en">Accessibility</span></a>
-        <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a>
-        <button class="lang-btn" id="langToggle" type="button" aria-label="Changer de langue">EN</button>
-      </nav>
-    </header>
+<body data-page="support" data-title-fr="DiskDock | Guide et assistance" data-title-en="DiskDock | Guide and support">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 4-6 16 0 20 6-4 6-16 0-20Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+</defs></svg>
 
-    <main class="prose">
-      <div data-lang="fr">
-        <div class="badge">Assistance DiskDock</div>
-        <h1>Aide &amp; Démarrage rapide</h1>
-        <p>Besoin d'aide pour gérer vos fichiers locaux, connecter un NAS (Synology, QNAP, UGREEN), WebDAV, S3, Komga/OPDS, le coffre privé ou le transfert Wi-Fi ? Contactez le support <strong>kenjidev</strong> à <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a>.</p>
+<a class="skip" href="#content"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
 
-        <h2>1. Utiliser DiskDock sans NAS (fichiers locaux, iCloud Drive &amp; USB)</h2>
-        <ul>
-          <li>Dès la première ouverture, DiskDock ouvre votre espace local <strong>Sur mon iPhone</strong> / <strong>Sur mon iPad</strong> avec trois dossiers prêts à l'emploi (<code>Imports</code>, <code>Scans</code>, <code>Téléchargements</code>).</li>
-          <li>Importez vos documents depuis l'app <strong>Fichiers</strong>, votre photothèque, l'extension <strong>Partager</strong> ("Enregistrer dans DiskDock") ou l'extension <strong>Safari</strong> ("Télécharger avec DiskDock").</li>
-          <li>Branchez un disque externe USB-C, SSD ou carte SD compatible via le sélecteur système d'iOS pour copier ou classer vos fichiers en toute sécurité.</li>
-        </ul>
+<header>
+<nav class="wrap" data-label="Navigation principale|Main navigation" aria-label="Navigation principale">
+<a class="brand" href="./" aria-label="DiskDock">
+<svg width="48" height="42" viewBox="0 0 52 44" fill="none" aria-hidden="true"><path fill="currentColor" d="M3 9a5 5 0 0 1 5-5h10c5 0 5 6 10 6h13a5 5 0 0 1 5 5H19c-6 0-7.5 2-9 6L3 37Z"/><path fill="currentColor" d="M6 39 14 21q1-3 5-3h26q6 0 4 5l-5 12q-1 4-6 4Z"/></svg>
+<span>DiskDock</span>
+</a>
+<div id="navlinks">
+<a href="./#appli"><span lang="fr">L'app</span><span lang="en">Overview</span></a>
+<a href="support.html" aria-current="page"><span lang="fr">Guide</span><span lang="en">Guide</span></a>
+<a href="accessibility.html"><span lang="fr">Accessibilité</span><span lang="en">Accessibility</span></a>
+<a href="privacy.html"><span lang="fr">Confidentialité</span><span lang="en">Privacy</span></a>
+</div>
+<div class="tools">
+<button id="theme" class="icon" data-label="Mode sombre|Dark mode" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-moon"/></svg></button>
+<button id="lang" type="button" aria-label="Switch to English"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg><span lang="fr">EN</span><span lang="en">FR</span></button>
+<button id="menu" class="icon" data-label="Menu|Menu" type="button"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+</div>
+</nav>
+</header>
 
-        <h2>2. Connecter un NAS (Synology, QNAP, UGREEN), WebDAV, S3 ou Komga / OPDS</h2>
-        <ul>
-          <li><strong>Synology DSM 7 :</strong> ouvrez <strong>Emplacements</strong> &rarr; <strong>Ajouter un serveur</strong> &rarr; <strong>Synology DSM 7</strong>. Utilisez <strong>Scanner le réseau local</strong> (Bonjour), votre adresse LAN/VPN/HTTPS (ex. <code>https://192.168.1.50:5001</code>) ou votre <strong>QuickConnect ID</strong>. En cas de 2FA, saisissez votre code OTP et choisissez si vous souhaitez mémoriser cet appareil dans le Trousseau Apple.</li>
-          <li><strong>QNAP, UGREEN et WebDAV :</strong> utilisez les profils guidés QNAP / UGREEN ou WebDAV standard en saisissant l'URL HTTPS et vos identifiants.</li>
-          <li><strong>Stockage S3 :</strong> renseignez l'endpoint HTTPS, le nom du bucket, la région, l'Access Key et la Secret Key (signature AWS SigV4 locale).</li>
-          <li><strong>Catalogue Komga / OPDS :</strong> saisissez l'URL de votre flux OPDS 1.2 ou 2.0 (ex. <code>https://komga.local/opds/v1.2/catalog</code>), en accès public, Basic ou clé API (<code>X-API-Key</code>).</li>
-          <li>La validation TLS système est active par défaut. Si un NAS local utilise un certificat auto-signé, activez l'option dédiée uniquement pour ce profil dans les réglages avancés.</li>
-        </ul>
+<main id="content" tabindex="-1">
+<article class="inside">
+<a class="back" href="./"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg>DiskDock</a>
+<h1><span lang="fr">Le guide DiskDock</span><span lang="en">The DiskDock guide</span></h1>
+<p class="intro"><span lang="fr">Commencez sur votre iPhone ou votre iPad. Vous pouvez ranger, retrouver et partager vos documents sans connecter de serveur.</span><span lang="en">Start on your iPhone or iPad. You can organize, find and share your documents without connecting a server.</span></p>
 
-        <h2>3. Double panneau, Scanner OCR, Annotateur PDF et Lecteur BD / Manga</h2>
-        <ul>
-          <li><strong>Double panneau adaptatif :</strong> sur <strong>iPhone Duo déplié</strong> et <strong>iPad</strong>, affichez deux emplacements côte à côte pour comparer, copier ou déplacer vos fichiers avec contrôle d'intégrité.</li>
-          <li><strong>Scanner OCR avec nettoyage automatique :</strong> recadrage, redressement, filtres de nettoyage sur l'appareil, rotation par page et création de PDF recherchables multipages (Vision OCR).</li>
-          <li><strong>Lecteur et annotateur PDF :</strong> recherche texte, dessin ou écriture (doigt ou Apple Pencil), surlignage, notes texte et enregistrement sécurisé sur le fichier source ou en copie.</li>
-          <li><strong>Lecteur BD / Manga intégré :</strong> prise en charge de <code>.cbz</code>, <code>.cbr</code> non compressés, PDF et flux Komga/OPDS (case par case, page simple, double page, défilement vertical, mode manga droite à gauche, chapitres, signets, dossiers personnalisés et Live Text). Les archives RAR compressées ou solides restent ouvrables via <strong>Ouvrir avec</strong>.</li>
-        </ul>
+<details id="demarrer" open>
+<summary><span lang="fr">Ranger un premier fichier</span><span lang="en">Organize your first file</span></summary>
+<p><span lang="fr">Dans Parcourir, ouvrez l'emplacement local Sur cet appareil (ses dossiers de départ sont prêts à l'emploi). Choisissez Nouveau dossier, saisissez un nom comme "Voyage à Kyoto", puis ouvrez-le.</span><span lang="en">In Browse, open the On This Device location (its starter folders are ready to use). Choose New Folder, enter a name such as "Kyoto trip", then open it.</span></p>
+<p><span lang="fr">Appuyez sur Importer depuis Fichiers pour ajouter un billet, une facture ou une photo, et vérifiez le dossier de destination avant de confirmer.</span><span lang="en">Tap Import from Files to add a ticket, receipt or photo, and check the destination folder before confirming.</span></p>
+</details>
 
-        <h2>4. Coffre privé chiffré, Sauvegarde chiffrée &amp; Transfert Wi-Fi local</h2>
-        <ul>
-          <li><strong>Coffre privé chiffré :</strong> accessible depuis l'onglet dédié avec verrouillage biométrique indépendant. Les copies dans le coffre sont vérifiées par SHA-256 et laissent toujours le fichier d'origine intact. Exportez une archive portable chiffrée avant de changer d'appareil.</li>
-          <li><strong>Sauvegarde chiffrée des réglages :</strong> dans <strong>Réglages &rarr; Sauvegarde chiffrée</strong>, créez une archive protégée par phrase secrète contenant vos préférences et vos profils (sans mots de passe ni clés secrètes) avec aperçu avant restauration.</li>
-          <li><strong>Transfert Wi-Fi ponctuel :</strong> désactivé par défaut. Lancez une session dans <strong>Transferts &rarr; Transfert Wi-Fi local</strong> sur un réseau Wi-Fi de confiance, ouvrez l'adresse affichée dans le navigateur de votre ordinateur, saisissez le code à 6 chiffres et confirmez l'appareil dans DiskDock.</li>
-        </ul>
+<details id="recherche">
+<summary><span lang="fr">Retrouver un document</span><span lang="en">Find a document</span></summary>
+<p><span lang="fr">Ouvrez l'emplacement où vous avez rangé le fichier, puis saisissez une partie de son nom dans le champ de recherche. Si deux fichiers portent le même nom, consultez le dossier exact dans la fiche d'informations avant d'agir.</span><span lang="en">Open the location where you saved the file, then enter part of its name in the search field. If two files share the same name, check the exact folder in file details before taking action.</span></p>
+</details>
 
-        <h2>5. Accessibilité</h2>
-        <p>DiskDock prend en charge VoiceOver, le Contrôle vocal, les polices agrandies (Dynamic Type), le mode sombre, "Différencier sans couleur", le contraste augmenté, "Réduire les animations", les sous-titres (<code>.srt</code> / <code>.vtt</code> et pistes intégrées) et les descriptions audio. Consultez la <a href="accessibility.html">page Accessibilité dédiée</a> pour le détail complet.</p>
-        <p>Pour une vidéo incompatible avec le lecteur natif (par exemple un fichier MKV), utilisez une application compatible depuis la feuille de partage.</p>
+<details id="partage">
+<summary><span lang="fr">Partager un fichier</span><span lang="en">Share a file</span></summary>
+<p><span lang="fr">Sélectionnez le document et choisissez Partager. La feuille de partage d'iOS vous permet de l'envoyer par message, par courrier ou de l'ouvrir dans une autre app. Déverrouillez d'abord un document protégé.</span><span lang="en">Select the document and choose Share. The iOS share sheet lets you send it by message or mail, or open it in another app. Unlock protected documents first.</span></p>
+</details>
 
-        <h2>6. DiskDock Pro, restauration et Partage familial</h2>
-        <p>DiskDock Pro est un achat intégré unique (5,99 EUR au lancement, sans abonnement) traité par l'App Store d'Apple au tarif local affiché. Pour restaurer votre achat sur un autre iPhone ou iPad, ouvrez <strong>Réglages &rarr; DiskDock Pro &rarr; Restaurer mes achats</strong>.</p>
-        <p>Avec le Partage familial activé (jusqu'à 6 personnes), seule la licence Pro est partagée ; vos identifiants NAS, fichiers, coffre privé et réglages restent strictement personnels. Consultez le <a href="https://support.apple.com/fr-fr/108774" rel="noopener">guide Apple sur le partage des achats</a>.</p>
+<details id="hors-ligne">
+<summary><span lang="fr">Lire hors connexion</span><span lang="en">Read offline</span></summary>
+<p><span lang="fr">Depuis un emplacement distant, épinglez votre fichier hors ligne. Attendez la fin du téléchargement puis ouvrez-le depuis l'onglet Hors ligne avant de partir. Une copie hors ligne reste locale : si l'original évolue sur le serveur, actualisez-la lorsque vous retrouvez le réseau.</span><span lang="en">From a remote location, pin your file for offline access. Wait for the download to finish, then open it from the Offline tab before leaving. An offline copy stays local: if the original changes on the server, refresh it when you are back online.</span></p>
+</details>
 
-        <h2>7. Signaler un problème</h2>
-        <p>Envoyez un e-mail à <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a> en précisant votre modèle d'iPhone ou d'iPad, la version d'iOS/iPadOS, le type de serveur utilisé et les étapes pour reproduire le problème.</p>
-      </div>
+<details id="scan">
+<summary><span lang="fr">Scanner et annoter un PDF</span><span lang="en">Scan and mark up a PDF</span></summary>
+<p><span lang="fr">Ouvrez le scanner, cadrez votre page avec l'appareil photo et vérifiez le recadrage avant d'enregistrer en PDF. La reconnaissance de texte intégrée facilite la recherche dans vos documents numérisés (trois scans gratuits, puis illimité avec DiskDock Pro).</span><span lang="en">Open the scanner, frame your page with the camera and check the crop before saving as PDF. Built-in text recognition helps you search scanned documents (three free scans, then unlimited with DiskDock Pro).</span></p>
+<p><span lang="fr">Ouvrez ensuite le PDF pour surligner un passage ou ajouter une note. Choisissez Enregistrer une copie afin de conserver le document original intact.</span><span lang="en">Open the PDF to highlight a passage or add a note. Choose Save a Copy to keep the original document intact.</span></p>
+</details>
 
-      <div data-lang="en">
-        <div class="badge">DiskDock Support</div>
-        <h1>Help &amp; Quick Start</h1>
-        <p>Need help with local files, connecting a NAS (Synology, QNAP, UGREEN), WebDAV, S3, Komga/OPDS, the Private Vault, or Wi-Fi Transfer? Contact <strong>kenjidev</strong> support at <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a>.</p>
+<details id="ipad">
+<summary><span lang="fr">Déplacer sur iPad (double panneau)</span><span lang="en">Move on iPad (dual pane)</span></summary>
+<p><span lang="fr">Avec DiskDock Pro sur iPad, affichez deux dossiers côte à côte dans deux panneaux. Choisissez Copier ou Déplacer et contrôlez le dossier de destination. Si la fenêtre est étroite ou le texte très grand, DiskDock peut revenir à un seul panneau pour préserver la lisibilité.</span><span lang="en">With DiskDock Pro on iPad, view two folders side by side in dual panes. Choose Copy or Move and check the destination folder. In a narrow window or at very large text sizes, DiskDock may switch back to a single pane to keep filenames readable.</span></p>
+</details>
 
-        <h2>1. Use DiskDock Without a NAS (Local Files, iCloud Drive &amp; USB)</h2>
-        <ul>
-          <li>On first launch, DiskDock opens your local <strong>On My iPhone</strong> / <strong>On My iPad</strong> workspace with three ready-to-use folders (<code>Imports</code>, <code>Scans</code>, <code>Downloads</code>).</li>
-          <li>Import documents from Apple's <strong>Files</strong> app, your photo library, the <strong>Share</strong> extension ("Save to DiskDock"), or the <strong>Safari</strong> extension ("Download with DiskDock").</li>
-          <li>Connect compatible USB-C drives, SSDs, or SD cards via the iOS document picker to organize or copy files safely.</li>
-        </ul>
+<details id="medias">
+<summary><span lang="fr">Ouvrir une BD, une photo ou une vidéo</span><span lang="en">Open a comic, photo or video</span></summary>
+<p><span lang="fr">Le lecteur de BD intégré prend en charge les archives CBZ et les archives CBR non compressées, avec reprise de page et mode manga. Pour une archive RAR compressée ou solide, utilisez la feuille de partage afin de l'ouvrir dans une application spécialisée.</span><span lang="en">The built-in comic reader supports CBZ archives and uncompressed CBR archives, with reading progress and manga direction. For compressed or solid RAR archives, use the share sheet to open them in a dedicated app.</span></p>
+<p><span lang="fr">Un conteneur vidéo reconnu ne garantit pas la lecture de tous ses codecs sur iOS. Si une vidéo (par exemple certains fichiers MKV) ne peut pas être lue directement, choisissez une autre application compatible via Partager. Les sous-titres disponibles dépendent du fichier et du lecteur utilisé.</span><span lang="en">A recognized video container does not guarantee that every codec can play natively on iOS. If a video (such as certain MKV files) cannot play directly, choose another compatible app via Share. Available captions depend on the file and player.</span></p>
+</details>
 
-        <h2>2. Connect a NAS (Synology, QNAP, UGREEN), WebDAV, S3, or Komga / OPDS</h2>
-        <ul>
-          <li><strong>Synology DSM 7:</strong> open <strong>Locations</strong> &rarr; <strong>Add Server</strong> &rarr; <strong>Synology DSM 7</strong>. Use <strong>Scan Local Network</strong> (Bonjour), your LAN/VPN/HTTPS address (e.g. <code>https://192.168.1.50:5001</code>), or your <strong>QuickConnect ID</strong>. If 2FA is enabled, enter your OTP code and choose whether to trust this device in Apple Keychain.</li>
-          <li><strong>QNAP, UGREEN, and WebDAV:</strong> use the guided QNAP / UGREEN presets or generic HTTPS WebDAV with your server URL and credentials.</li>
-          <li><strong>S3 Storage:</strong> enter the HTTPS endpoint, bucket name, region, Access Key, and Secret Key (on-device AWS SigV4 signing).</li>
-          <li><strong>Komga / OPDS Catalog:</strong> enter your OPDS 1.2 or 2.0 URL (e.g. <code>https://komga.local/opds/v1.2/catalog</code>) with public access, HTTP Basic auth, or a Komga API key (<code>X-API-Key</code>).</li>
-          <li>System TLS verification is enabled by default. For a local NAS using a self-signed certificate, enable the local certificate override in that profile's advanced settings.</li>
-        </ul>
+<details id="proteger">
+<summary><span lang="fr">Protéger mes fichiers</span><span lang="en">Protect my files</span></summary>
+<p><span lang="fr">Vous pouvez activer le verrouillage biométrique dans Réglages pour protéger l'ouverture de DiskDock ou isoler des documents sensibles dans le Coffre privé.</span><span lang="en">You can enable biometric lock in Settings to protect access to DiskDock or keep sensitive documents inside the Private Vault.</span></p>
+<p><span lang="fr">Le Coffre privé repose sur une clé locale protégée par le trousseau Apple. Une sauvegarde chiffrée de vos réglages ne contient pas les documents du coffre : conservez toujours une copie indépendante de vos documents importants avant de supprimer l'app ou de changer d'appareil.</span><span lang="en">The Private Vault relies on a local key protected by Apple Keychain. An encrypted settings backup does not include vault documents: always keep an independent copy of important documents before deleting the app or switching devices.</span></p>
+</details>
 
-        <h2>3. Dual-Pane, OCR Scanner, PDF Annotator &amp; Comic / Manga Reader</h2>
-        <ul>
-          <li><strong>Adaptive Dual-Pane:</strong> on <strong>unfolded iPhone Duo</strong> and <strong>iPad</strong>, browse two locations side by side to compare, copy, or move files with integrity checks.</li>
-          <li><strong>Auto-Clean OCR Scanner:</strong> on-device perspective crop, deskew, cleanup filters, per-page rotation, and multi-page searchable PDFs via Vision OCR.</li>
-          <li><strong>Built-In PDF Viewer &amp; Annotator:</strong> text search, drawing or handwriting (finger or Apple Pencil), highlights, text notes, and safe saving back to the source or as a copy.</li>
-          <li><strong>Built-In Comic / Manga Reader:</strong> supports <code>.cbz</code>, uncompressed <code>.cbr</code>, PDF, and Komga/OPDS feeds (panel-by-panel view, single page, double-page spread, vertical scroll, right-to-left manga mode, chapters, bookmarks, custom folders, and Live Text). Compressed or solid RAR archives can be opened in another app via <strong>Open With</strong>.</li>
-        </ul>
+<details id="emplacements">
+<summary><span lang="fr">Connecter un autre emplacement</span><span lang="en">Connect another location</span></summary>
+<p><span lang="fr">Pour importer ponctuellement un fichier depuis iCloud Drive ou un support USB reconnu par iOS, passez par le sélecteur Fichiers.</span><span lang="en">To import a file from iCloud Drive or an iOS-recognized USB drive, use the Files picker.</span></p>
+<p><span lang="fr">Pour ajouter un serveur dans Réglages ou dans le panneau Emplacements, choisissez le protocole compatible : Synology DSM 7 natif, WebDAV HTTPS (notamment sur QNAP ou UGREEN lorsque le service WebDAV est activé sur le serveur) ou stockage S3. L'envoi de liens vers Download Station reste optionnel et réservé aux serveurs Synology compatibles. L'ajout de plusieurs serveurs et certains protocoles nécessitent DiskDock Pro.</span><span lang="en">To add a server in Settings or the Locations panel, choose its supported protocol: native Synology DSM 7, HTTPS WebDAV (including on QNAP or UGREEN when WebDAV is enabled on the server) or S3 storage. Sending links to Download Station is optional and specific to compatible Synology servers. Adding multiple servers and certain protocols require DiskDock Pro.</span></p>
+</details>
 
-        <h2>4. Encrypted Private Vault, Settings Backup &amp; Local Wi-Fi Transfer</h2>
-        <ul>
-          <li><strong>Encrypted Private Vault:</strong> accessible in its dedicated section with an independent biometric lock. Copies into the vault are SHA-256 verified and always leave the original untouched. Export a portable encrypted archive before switching devices.</li>
-          <li><strong>Encrypted Settings Backup:</strong> under <strong>Settings &rarr; Encrypted Backup</strong>, create a passphrase-protected archive of your preferences and profiles (excluding passwords and secret keys) with a restore preview before applying changes.</li>
-          <li><strong>Opt-In Wi-Fi Transfer:</strong> disabled by default. Start a temporary session from <strong>Transfers &rarr; Local Wi-Fi Transfer</strong> on a trusted network, open the shown local address in your computer's browser, enter the 6-digit code, and approve the browser inside DiskDock.</li>
-        </ul>
+<details id="opds">
+<summary><span lang="fr">Parcourir une bibliothèque de BD (Komga / OPDS)</span><span lang="en">Browse a comic library (Komga / OPDS)</span></summary>
+<p><span lang="fr">Connectez un catalogue OPDS en lecture seule (par exemple votre serveur Komga) en trois étapes : saisissez l'adresse du catalogue, testez la connexion, puis recherchez un titre pour l'ajouter à votre bibliothèque.</span><span lang="en">Connect a read-only OPDS catalog (such as your Komga server) in three steps: enter the catalog address, test the connection, then search for a title to add it to your library.</span></p>
+<p><span lang="fr">Consulter le catalogue et ajouter un titre à la bibliothèque ne télécharge pas l'album complet. Pour lire sans réseau, lancez explicitement une copie hors ligne avant de partir.</span><span lang="en">Browsing the catalog and adding a title to your library does not download the full book. To read without a connection, explicitly save an offline copy before leaving.</span></p>
+</details>
 
-        <h2>5. Accessibility</h2>
-        <p>DiskDock supports VoiceOver, Voice Control, Dynamic Type, Dark Mode, Differentiate Without Color, Increase Contrast, Reduce Motion, captions (<code>.srt</code> / <code>.vtt</code> and embedded tracks), and audio description tracks. See the dedicated <a href="accessibility.html">Accessibility page</a> for full details.</p>
-        <p>For videos the native player cannot play (such as MKV files), pick a compatible app from the share sheet.</p>
+<details id="pro">
+<summary><span lang="fr">Restaurer mes achats</span><span lang="en">Restore my purchases</span></summary>
+<p><span lang="fr">Dans Réglages, ouvrez DiskDock Pro puis appuyez sur Restaurer mes achats avec le compte Apple utilisé lors de l'achat. Le tarif et les options disponibles (y compris l'éventuelle prise en charge du partage familial) sont affichés directement par l'App Store dans l'application.</span><span lang="en">In Settings, open DiskDock Pro and tap Restore Purchases using the Apple Account that made the purchase. Pricing and available options (including any Family Sharing availability) are shown directly by the App Store inside the app.</span></p>
+</details>
 
-        <h2>6. DiskDock Pro, Restore &amp; Family Sharing</h2>
-        <p>DiskDock Pro is a one-time in-app purchase (5.99 EUR at launch, no subscription) processed by Apple at the local price displayed in the App Store. To restore on another iPhone or iPad, open <strong>Settings &rarr; DiskDock Pro &rarr; Restore Purchases</strong>.</p>
-        <p>With Family Sharing enabled (up to 6 people), only the Pro license is shared; your NAS credentials, files, Private Vault, and settings stay strictly private. See Apple's <a href="https://support.apple.com/en-us/108774" rel="noopener">purchase sharing guide</a>.</p>
+<h2><span lang="fr">Besoin d'aide ?</span><span lang="en">Need help?</span></h2>
+<p><span lang="fr">Indiquez le modèle de votre appareil, votre version d'iOS ou d'iPadOS et l'étape qui pose problème. Ne joignez ni mots de passe ni documents privés.</span><span lang="en">Include your device model, your iOS or iPadOS version and the step where you ran into trouble. Do not attach passwords or private documents.</span></p>
+<p><a class="textlink" href="mailto:infos@kenjidev.com">infos@kenjidev.com<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></p>
+</article>
+</main>
 
-        <h2>7. Report an Issue</h2>
-        <p>Email <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a> with your iPhone or iPad model, iOS/iPadOS version, server type, and steps to reproduce the issue.</p>
-      </div>
-    </main>
+<footer class="wrap">
+<span>© 2026 kenjidev</span>
+<a href="./#appli"><span lang="fr">Découvrir DiskDock</span><span lang="en">Explore DiskDock</span></a>
+<a href="support.html"><span lang="fr">Guide</span><span lang="en">Guide</span></a>
+<a href="accessibility.html"><span lang="fr">Accessibilité</span><span lang="en">Accessibility</span></a>
+<a href="privacy.html"><span lang="fr">Confidentialité</span><span lang="en">Privacy</span></a>
+</footer>
 
-    <footer>
-      <p>&copy; 2026 kenjidev — DiskDock. <a href="./"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a> · <a href="accessibility.html"><span data-lang="fr">Accessibilité</span><span data-lang="en">Accessibility</span></a> · <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy Policy</span></a></p>
-    </footer>
-  </div>
-  <script>
-    (function () {
-      var btn = document.getElementById('langToggle');
-      var stored = localStorage.getItem('dd-lang');
-      if (stored === 'en' || (!stored && navigator.language && navigator.language.toLowerCase().startsWith('en'))) {
-        document.body.classList.add('lang-en');
-        document.documentElement.lang = 'en';
-        btn.textContent = 'FR';
-      }
-      btn.addEventListener('click', function () {
-        var isEn = document.body.classList.toggle('lang-en');
-        localStorage.setItem('dd-lang', isEn ? 'en' : 'fr');
-        document.documentElement.lang = isEn ? 'en' : 'fr';
-        btn.textContent = isEn ? 'FR' : 'EN';
-      });
-    })();
-  </script>
+<script src="site.js" defer></script>
 </body>
 </html>
