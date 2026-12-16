@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DiskDock — Client NAS Synology &amp; Cloud pour iPhone et iPad</title>
-  <meta name="description" content="Accédez aux fichiers de votre NAS Synology DSM 7, de vos serveurs WebDAV, S3 et OPDS/Komga depuis votre iPhone ou votre iPad. Scanner OCR nettoyé automatiquement, annotateur PDF, bibliothèque BD/Manga intégrée, accessibilité complète et zéro collecte de données.">
+  <title>DiskDock — Gestionnaire de fichiers local et multi-NAS pour iPhone, iPhone Duo et iPad</title>
+  <meta name="description" content="Gérez vos fichiers locaux, vos NAS Synology, QNAP, UGREEN, WebDAV et S3, vos PDF annotés, photos, audios, vidéos, BD, coffre privé chiffré et transfert Wi-Fi local avec DiskDock.">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -16,8 +16,9 @@
         <span>DiskDock</span>
       </a>
       <nav class="nav-links" aria-label="Navigation principale">
-        <a href="./"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a>
+        <a href="./" aria-current="page"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a>
         <a href="support.html"><span data-lang="fr">Assistance</span><span data-lang="en">Support</span></a>
+        <a href="accessibility.html"><span data-lang="fr">Accessibilité</span><span data-lang="en">Accessibility</span></a>
         <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a>
         <button class="lang-btn" id="langToggle" type="button" aria-label="Changer de langue">EN</button>
       </nav>
@@ -26,74 +27,75 @@
     <section class="hero">
       <img class="hero-icon" src="icon.png" alt="Icône DiskDock">
       <div class="hero-copy">
-        <div class="badge">iOS 26+ · iPadOS 26+</div>
-        <h1 data-lang="fr">Accédez aux fichiers de votre NAS depuis votre iPhone ou votre iPad.</h1>
-        <h1 data-lang="en">Access your NAS files from your iPhone or iPad.</h1>
-        <p class="lead" data-lang="fr">DiskDock est un gestionnaire de fichiers natif SwiftUI pour Synology DSM 7, WebDAV, S3, OPDS/Komga et Fichiers. Numérisez et nettoyez un document en PDF recherchable, annotez vos PDF, lisez vos BD et mangas, et choisissez exactement où ranger chaque fichier, sans aucune collecte de données.</p>
-        <p class="lead" data-lang="en">DiskDock is a native SwiftUI file manager for Synology DSM 7, WebDAV, S3, OPDS/Komga, and Files. Scan and auto-clean paper documents into searchable PDFs, annotate PDFs, read comics and manga, and choose exactly where every file goes, with zero data collection.</p>
+        <div class="badge">iOS 26+ · iPadOS 26+ · 50 langues</div>
+        <h1 data-lang="fr">Tous vos fichiers locaux et vos serveurs NAS, réunis dans une app native.</h1>
+        <h1 data-lang="en">All your local files and NAS servers together in one native app.</h1>
+        <p class="lead" data-lang="fr">Utilisable immédiatement sur iPhone, iPhone Duo et iPad — même sans NAS. Classez vos documents locaux, connectez Synology, QNAP, UGREEN, WebDAV et S3, annotez vos PDF, lisez vos BD et protégez vos documents sensibles dans un coffre privé chiffré.</p>
+        <p class="lead" data-lang="en">Ready out of the box on iPhone, iPhone Duo, and iPad — even without a NAS. Organize local files, connect Synology, QNAP, UGREEN, WebDAV, and S3, annotate PDFs, read comics, and protect sensitive items in an encrypted Private Vault.</p>
         <div class="actions">
           <a class="btn btn-primary" href="support.html"><span data-lang="fr">Guide &amp; Assistance</span><span data-lang="en">Guide &amp; Support</span></a>
-          <a class="btn btn-secondary" href="privacy.html"><span data-lang="fr">Politique de confidentialité</span><span data-lang="en">Privacy Policy</span></a>
+          <a class="btn btn-secondary" href="accessibility.html"><span data-lang="fr">Accessibilité</span><span data-lang="en">Accessibility</span></a>
+          <a class="btn btn-secondary" href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy Policy</span></a>
         </div>
       </div>
     </section>
 
     <section class="grid">
       <article class="card">
-        <h3 data-lang="fr">NAS Synology DSM 7</h3>
-        <h3 data-lang="en">Synology DSM 7 NAS</h3>
-        <p data-lang="fr">Connexion directe en réseau local, VPN, HTTPS ou via QuickConnect (optionnel), double authentification 2FA avec appareil de confiance, découverte Bonjour et Wake-on-LAN.</p>
-        <p data-lang="en">Direct LAN, VPN, HTTPS, or optional QuickConnect routing, 2FA with trusted device tokens, Bonjour local discovery, and Wake-on-LAN.</p>
+        <h3 data-lang="fr">Fichiers locaux, iCloud Drive &amp; supports externes</h3>
+        <h3 data-lang="en">Local Files, iCloud Drive &amp; External Drives</h3>
+        <p data-lang="fr">Démarrez sans serveur dans votre espace "Sur mon iPhone" / "Sur mon iPad" avec dossiers prêts à l'emploi (Imports, Scans, Téléchargements), importez depuis Fichiers, Photos, l'extension Partager ou Safari, et branchez vos clés USB, SSD ou cartes SD compatibles.</p>
+        <p data-lang="en">Start without any server in "On My iPhone" / "On My iPad" with ready-to-use folders (Imports, Scans, Downloads), import from Files, Photos, the Share Extension, or Safari, and browse supported USB drives, SSDs, or SD cards.</p>
       </article>
       <article class="card">
-        <h3 data-lang="fr">Double panneau adaptatif</h3>
-        <h3 data-lang="en">Adaptive Dual-Pane</h3>
-        <p data-lang="fr">Sur iPad et grands écrans, travaillez dans deux dossiers côte à côte avec glisser-déposer typé et vérification d'intégrité avant toute suppression lors d'un déplacement entre sources.</p>
-        <p data-lang="en">On iPad and wide windows, browse two folders side by side with typed drag and drop and content integrity checks before removing an original during cross-source moves.</p>
+        <h3 data-lang="fr">Multi-NAS : Synology, QNAP, UGREEN, WebDAV &amp; S3</h3>
+        <h3 data-lang="en">Multi-NAS: Synology, QNAP, UGREEN, WebDAV &amp; S3</h3>
+        <p data-lang="fr">Client Synology DSM 7 natif (LAN, VPN, HTTPS, QuickConnect optionnel, 2FA, découverte Bonjour, Wake-on-LAN, Download Station en option), profils guidés QNAP / UGREEN / WebDAV HTTPS, et stockage compatible S3 avec signature AWS SigV4 sur l'appareil.</p>
+        <p data-lang="en">Native Synology DSM 7 client (LAN, VPN, HTTPS, optional QuickConnect, 2FA, Bonjour discovery, Wake-on-LAN, optional Download Station), guided QNAP / UGREEN / HTTPS WebDAV presets, and S3-compatible storage with on-device AWS SigV4 signing.</p>
       </article>
       <article class="card">
-        <h3 data-lang="fr">WebDAV, S3, OPDS/Komga et Fichiers</h3>
-        <h3 data-lang="en">WebDAV, S3, OPDS/Komga, and Files</h3>
-        <p data-lang="fr">Ajoutez vos serveurs WebDAV/Nextcloud, stockages compatibles S3 (signature AWS SigV4 locale), catalogues BD OPDS 1.2/2.0 (Komga, Ubooquity, OpenSearch, lecture de pages en flux OPDS-PSE) et dossiers locaux ou iCloud Drive via le sélecteur système Fichiers.</p>
-        <p data-lang="en">Connect WebDAV/Nextcloud servers, S3-compatible buckets (on-device AWS SigV4 signing), OPDS 1.2/2.0 comic catalogs (Komga, Ubooquity, OpenSearch, OPDS-PSE page streaming), and local or iCloud Drive folders through the native iOS Files picker.</p>
+        <h3 data-lang="fr">Double panneau adaptatif (iPhone Duo &amp; iPad)</h3>
+        <h3 data-lang="en">Adaptive Dual-Pane (iPhone Duo &amp; iPad)</h3>
+        <p data-lang="fr">Dépliez votre iPhone Duo ou ouvrez DiskDock sur iPad pour naviguer dans deux emplacements côte à côte, glisser-déposer vos fichiers et vérifier leur intégrité avant toute suppression lors d'un déplacement entre sources.</p>
+        <p data-lang="en">Unfold iPhone Duo or open DiskDock on iPad to browse two locations side by side, drag and drop files, and verify integrity before removing originals during cross-source moves.</p>
       </article>
       <article class="card">
         <h3 data-lang="fr">Scanner OCR nettoyé &amp; Annotateur PDF</h3>
         <h3 data-lang="en">Auto-Clean OCR Scanner &amp; PDF Annotator</h3>
-        <p data-lang="fr">Numérisez avec recadrage, redressement et nettoyage automatique sur l'appareil, rotation par page et couche de texte recherchable (Vision). Ouvrez ensuite vos PDF dans le lecteur intégré pour chercher, dessiner ou écrire (doigt ou Apple Pencil), surligner, ajouter des notes et enregistrer en toute sécurité.</p>
-        <p data-lang="en">Scan with on-device automatic perspective crop, deskew, cleanup filters, per-page rotation, and a searchable Vision OCR text layer. Open any PDF in the built-in viewer to search, draw or write (finger or Apple Pencil), highlight, add text notes, and save safely.</p>
+        <p data-lang="fr">Numérisez avec recadrage, redressement, nettoyage automatique sur l'appareil et couche OCR multilingue recherchable (Vision). Ouvrez vos PDF dans le lecteur intégré pour chercher, dessiner ou écrire (doigt ou Apple Pencil), surligner, commenter et enregistrer de manière fiable.</p>
+        <p data-lang="en">Scan with on-device auto-crop, deskew, cleanup filters, and a searchable multilingual Vision OCR layer. Open PDFs in the built-in viewer to search, draw or write (finger or Apple Pencil), highlight, annotate, and save reliably.</p>
       </article>
       <article class="card">
-        <h3 data-lang="fr">Bibliothèque &amp; lecteur BD / Manga intégré</h3>
-        <h3 data-lang="en">Built-In Comic &amp; Manga Library &amp; Reader</h3>
-        <p data-lang="fr">Retrouvez vos lectures en cours, séries et albums CBZ, CBR non compressés et flux OPDS/Komga : lecture case par case automatique, page simple, double page, mode manga de droite à gauche, défilement vertical, chapitres, signets, filtres d'image, amélioration locale optionnelle et extraction de texte sur l'appareil (Live Text). Les archives RAR compressées ou solides restent ouvrables via "Ouvrir avec".</p>
-        <p data-lang="en">Organize your current reading, series, and CBZ, uncompressed CBR, or OPDS/Komga streams: automatic panel-by-panel reading, single-page, two-page spread, right-to-left manga mode, vertical scroll, chapters, bookmarks, image filters, optional local scan enhancement, and on-device Live Text extraction. Compressed or solid RAR archives can be opened via "Open With".</p>
+        <h3 data-lang="fr">Photos, Audio, Vidéo PiP &amp; Lecteur BD / Manga</h3>
+        <h3 data-lang="en">Photos, Audio, PiP Video &amp; Comic / Manga Reader</h3>
+        <p data-lang="fr">Galerie photo fluide, lecteur audio en arrière-plan, vidéo native avec sous-titres et image dans l'image (PiP), et bibliothèque BD/Manga intégrée (CBZ, CBR non compressés, PDF, Komga et OPDS) avec mode manga, double page, défilement vertical, case par case, dossiers personnalisés et métadonnées ComicInfo.</p>
+        <p data-lang="en">Smooth photo gallery, background audio player, native video with subtitles and Picture in Picture (PiP), and a built-in comic/manga library (CBZ, uncompressed CBR, PDF, Komga, and OPDS) with manga RTL mode, spreads, vertical scroll, panel-by-panel view, custom folders, and ComicInfo metadata.</p>
       </article>
       <article class="card">
-        <h3 data-lang="fr">Accessibilité iOS complète</h3>
-        <h3 data-lang="en">Full iOS Accessibility</h3>
-        <p data-lang="fr">Conçu pour VoiceOver, Contrôle vocal, Police plus grande (200 % et plus), Interface sombre, Différencier sans couleur seule, Contraste suffisant, Animations réduites, Sous-titres intégrés et fichiers .srt/.vtt, ainsi que les Descriptions audio.</p>
-        <p data-lang="en">Built for VoiceOver, Voice Control, Larger Text (200%+), Dark Interface, Differentiate Without Color Alone, Sufficient Contrast, Reduce Motion, Closed Captions with .srt/.vtt sidecars, and Audio Descriptions.</p>
+        <h3 data-lang="fr">Coffre privé chiffré &amp; Sauvegarde chiffrée</h3>
+        <h3 data-lang="en">Encrypted Private Vault &amp; Settings Backup</h3>
+        <p data-lang="fr">Protégez vos documents sensibles et notes confidentielles dans un coffre AES-GCM isolé sur l'appareil (clé protégée par le trousseau biométrique, exclu des widgets, de Siri, de Handoff et du transfert Wi-Fi), et exportez vos réglages dans une sauvegarde chiffrée par phrase secrète (hors mots de passe et clés).</p>
+        <p data-lang="en">Protect sensitive files and private notes in an isolated on-device AES-GCM vault (biometric Keychain master key, excluded from widgets, Siri, Handoff, and Wi-Fi Transfer), and export settings to a passphrase-encrypted backup (excluding passwords and secret keys).</p>
       </article>
       <article class="card">
-        <h3 data-lang="fr">Siri &amp; Résumés sur l'appareil</h3>
-        <h3 data-lang="en">Siri &amp; On-Device Summaries</h3>
-        <p data-lang="fr">Raccourcis Siri pour scanner, rechercher ou consulter l'état du NAS, et résumés locaux sur les appareils et langues pris en charge par Apple Intelligence (avec extrait local de secours autrement).</p>
-        <p data-lang="en">Siri Shortcuts to scan, search, or check NAS status, plus local summaries on Apple Intelligence supported devices and languages (with an on-device excerpt fallback otherwise).</p>
+        <h3 data-lang="fr">Partage unifié, Impression &amp; Transfert Wi-Fi ponctuel</h3>
+        <h3 data-lang="en">Unified Share, Print &amp; Opt-In Wi-Fi Transfer</h3>
+        <p data-lang="fr">Partagez et imprimez depuis n'importe quel écran sans dupliquer les gros fichiers en mémoire. Activez ponctuellement le transfert Wi-Fi local (désactivé par défaut) avec code temporaire à 6 chiffres et validation manuelle dans l'app pour échanger depuis un navigateur sur votre réseau de confiance.</p>
+        <p data-lang="en">Share and print from any screen without loading large files into RAM. Turn on temporary local Wi-Fi Transfer on demand (off by default) with a one-time 6-digit code and explicit in-app approval to transfer from a desktop browser on a trusted network.</p>
       </article>
       <article class="card">
-        <h3 data-lang="fr">Sécurité &amp; Confidentialité</h3>
-        <h3 data-lang="en">Security &amp; Privacy</h3>
-        <p data-lang="fr">Verrouillage Face ID / Touch ID ou code de l'appareil, Trousseau Apple matériel, masquage dans le sélecteur d'applications, index local cloisonné par profil et zéro télémétrie.</p>
-        <p data-lang="en">Face ID / Touch ID or device passcode lock, Apple Keychain storage, app-switcher privacy screen, profile-scoped local search index, and zero telemetry.</p>
+        <h3 data-lang="fr">Écosystème Apple, Accessibilité &amp; 50 langues</h3>
+        <h3 data-lang="en">Apple Ecosystem, Accessibility &amp; 50 Languages</h3>
+        <p data-lang="fr">Widgets, centre de contrôle, Live Activities, Siri, Handoff, actions rapides sur l'icône, relais de notifications vers Apple Watch jumelée, prise en charge VoiceOver, Dynamic Type et RTL dans 50 langues et variantes régionales. <a href="accessibility.html">Détails d'accessibilité</a>.</p>
+        <p data-lang="en">Widgets, Control Center, Live Activities, Siri, Handoff, Home Screen Quick Actions, paired Apple Watch notification relay, VoiceOver, Dynamic Type, and RTL support across 50 languages and regional variants. <a href="accessibility.html">Accessibility details</a>.</p>
       </article>
     </section>
 
     <section class="card">
       <h2 data-lang="fr">Version gratuite et DiskDock Pro</h2>
       <h2 data-lang="en">Free Version and DiskDock Pro</h2>
-      <p data-lang="fr">DiskDock est utilisable gratuitement avec un NAS Synology DSM 7 (LAN, VPN, QuickConnect, 2FA, Face ID, navigation, lecteur et annotateur PDF intégré, bibliothèque et lecteur BD/Manga intégré pour CBZ/CBR, accès Fichiers et 3 scans OCR avec nettoyage automatique). L'achat intégré facultatif <strong>DiskDock Pro (achat unique, sans abonnement, tarif local affiché dans l'App Store)</strong> ajoute le multi-NAS illimité, WebDAV, S3, OPDS/Komga, le double panneau adaptatif, l'OCR illimité et les résumés locaux Apple Intelligence. Chaque membre conserve toujours ses propres identifiants, fichiers et repères de lecture.</p>
-      <p data-lang="en">DiskDock is free to use with one Synology DSM 7 NAS (LAN, VPN, QuickConnect, 2FA, Face ID, browsing, built-in PDF viewer and annotator, built-in CBZ/CBR comic library and reader, Files import, and 3 auto-cleaned OCR scans). The optional <strong>DiskDock Pro one-time purchase (no subscription; local price shown in the App Store)</strong> unlocks unlimited multi-NAS, WebDAV, S3, OPDS/Komga, adaptive dual-pane, unlimited OCR scans, and on-device Apple Intelligence summaries. Each person always keeps their own credentials, files, and reading state.</p>
+      <p data-lang="fr">DiskDock est utilisable gratuitement sans publicité pour gérer tous vos fichiers locaux, connecter un NAS Synology DSM 7 (LAN, VPN, QuickConnect, 2FA, Face ID), utiliser les lecteurs intégrés (PDF annoté, photos, audio, vidéo native, lecteur BD standard pour CBZ et CBR non compressés) et réaliser 3 scans OCR. L'achat intégré facultatif <strong>DiskDock Pro (achat unique 5,99 EUR au lancement, sans abonnement, tarif local affiché dans l'App Store)</strong> ajoute le multi-NAS illimité, QNAP/UGREEN/WebDAV, S3, la synchronisation hors ligne, le double panneau adaptatif, l'OCR illimité, les fonctions avancées BD / Komga / OPDS et les résumés locaux Apple Intelligence. Avec le Partage familial activé (jusqu'à 6 personnes), seule la licence Pro est partagée ; vos identifiants et vos fichiers restent strictement personnels.</p>
+      <p data-lang="en">DiskDock is free with zero ads for full on-device file management, one Synology DSM 7 NAS (LAN, VPN, QuickConnect, 2FA, Face ID), built-in viewers (annotated PDF, photos, audio, native video, standard CBZ and uncompressed CBR comic reader), and 3 OCR scans. The optional <strong>DiskDock Pro one-time purchase (5.99 EUR at launch, no subscription; local price shown in the App Store)</strong> unlocks unlimited multi-NAS, QNAP/UGREEN/WebDAV, S3, offline sync, adaptive dual-pane, unlimited OCR, advanced comic / Komga / OPDS features, and on-device Apple Intelligence summaries. With Family Sharing enabled (up to 6 people), only the Pro license is shared; your credentials and files stay strictly private.</p>
     </section>
 
     <section class="card">
@@ -104,7 +106,7 @@
     </section>
 
     <footer>
-      <p>&copy; 2026 kenjidev — DiskDock. <a href="privacy.html"><span data-lang="fr">Politique de confidentialité</span><span data-lang="en">Privacy Policy</span></a> · <a href="support.html"><span data-lang="fr">Assistance</span><span data-lang="en">Support</span></a></p>
+      <p>&copy; 2026 kenjidev — DiskDock. <a href="support.html"><span data-lang="fr">Assistance</span><span data-lang="en">Support</span></a> · <a href="accessibility.html"><span data-lang="fr">Accessibilité</span><span data-lang="en">Accessibility</span></a> · <a href="privacy.html"><span data-lang="fr">Politique de confidentialité</span><span data-lang="en">Privacy Policy</span></a></p>
     </footer>
   </div>
   <script>

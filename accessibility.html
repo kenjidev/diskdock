@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibilité — DiskDock</title>
+  <meta name="description" content="Fonctionnalités d'accessibilité prises en charge par DiskDock sur iPhone, iPhone Duo et iPad : VoiceOver, Contrôle vocal, police agrandie, contraste, animations réduites, sous-titres et descriptions audio.">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="./">
+        <img src="icon.png" alt="DiskDock">
+        <span>DiskDock</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="./"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a>
+        <a href="support.html"><span data-lang="fr">Assistance</span><span data-lang="en">Support</span></a>
+        <a href="accessibility.html" aria-current="page"><span data-lang="fr">Accessibilité</span><span data-lang="en">Accessibility</span></a>
+        <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a>
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Changer de langue">EN</button>
+      </nav>
+    </header>
+
+    <main class="prose">
+      <div data-lang="fr">
+        <div class="badge">Accessibilité · iOS 26+ &amp; iPadOS 26+</div>
+        <h1>Accessibilité dans DiskDock</h1>
+        <p>DiskDock est conçu avec les composants natifs d'Apple (SwiftUI, UIKit, AVKit et PDFKit) afin de respecter les réglages d'accessibilité système sur iPhone, iPhone Duo et iPad.</p>
+
+        <h2>1. VoiceOver et clavier</h2>
+        <p>Les écrans principaux, la navigation de fichiers, les barres d'actions, le lecteur PDF, le lecteur BD/Manga, le coffre privé et les widgets fournissent des étiquettes descriptives, des indications de contexte, un regroupement logique des éléments et des raccourcis clavier matériels sur iPad.</p>
+
+        <h2>2. Contrôle vocal</h2>
+        <p>Les commandes interactives reposent sur des boutons natifs dotés de libellés visibles et d'identifiants cohérents afin de permettre le pilotage par la voix ("Afficher les noms" ou numéros).</p>
+
+        <h2>3. Police plus grande (Dynamic Type)</h2>
+        <p>DiskDock adapte sa typographie aux tailles de texte système jusqu'aux tailles d'accessibilité (200 % et plus), avec bascule automatique vers des dispositions empilées lorsque l'espace horizontal se réduit, y compris sur l'écran externe compact d'un iPhone Duo.</p>
+
+        <h2>4. Interface sombre</h2>
+        <p>L'application prend en charge les modes clair, sombre et automatique du système sur l'ensemble des écrans, des lecteurs intégrés, des widgets et de la page locale de transfert Wi-Fi.</p>
+
+        <h2>5. Différencier sans couleur seule</h2>
+        <p>Lorsque l'option système "Différencier sans couleur" est activée, DiskDock complète chaque indicateur d'état (route réseau, alertes, espace disque, conflits ou erreurs) par des icônes, formes et badges textuels explicites.</p>
+
+        <h2>6. Contraste suffisant</h2>
+        <p>DiskDock utilise les couleurs sémantiques natives d'iOS et renforce les contrastes de texte, bordures et badges lorsque "Augmenter le contraste" est activé dans les réglages système.</p>
+
+        <h2>7. Animations réduites</h2>
+        <p>Lorsque "Réduire les animations" est actif, DiskDock supprime les transitions animées non essentielles et bascule sur des changements d'état directs.</p>
+
+        <h2>8. Sous-titres et descriptions audio</h2>
+        <p>Dans <strong>Réglages &rarr; Accessibilité et lecture</strong>, vous pouvez privilégier l'affichage des sous-titres codés/SDH (pistes intégrées et fichiers externes <code>.srt</code> / <code>.vtt</code>) ainsi que les pistes de descriptions audio lorsque le média lu les inclut.</p>
+
+        <h2>9. Langues et sens d'écriture (RTL)</h2>
+        <p>DiskDock est localisé en 50 langues et variantes régionales et adapte automatiquement la mise en page de droite à gauche (RTL) pour l'arabe, l'hébreu et l'ourdou, tout en conservant la lisibilité des chemins techniques de fichiers.</p>
+
+        <h2>Signaler un obstacle d'accessibilité</h2>
+        <p>Si un écran, un lecteur ou une action reste difficile d'accès avec votre technologie d'assistance, écrivez à <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a> en précisant votre appareil, la version d'iOS/iPadOS et l'option utilisée.</p>
+      </div>
+
+      <div data-lang="en">
+        <div class="badge">Accessibility · iOS 26+ &amp; iPadOS 26+</div>
+        <h1>Accessibility in DiskDock</h1>
+        <p>DiskDock is built with Apple's native frameworks (SwiftUI, UIKit, AVKit, and PDFKit) so system accessibility settings work consistently across iPhone, iPhone Duo, and iPad.</p>
+
+        <h2>1. VoiceOver &amp; Keyboard</h2>
+        <p>Main workspaces, file browsing, action toolbars, PDF and comic readers, the Private Vault, and widgets expose descriptive labels, hints, grouped elements, and hardware keyboard shortcuts on iPad.</p>
+
+        <h2>2. Voice Control</h2>
+        <p>Interactive controls use native buttons with clear visible labels and matching accessibility names so Voice Control commands ("Show Names" or numbers) stay predictable.</p>
+
+        <h2>3. Larger Text (Dynamic Type)</h2>
+        <p>DiskDock scales text with iOS Dynamic Type up to Accessibility sizes (200% and above), automatically stacking toolbars and headers vertically on narrow layouts including the closed outer display of iPhone Duo.</p>
+
+        <h2>4. Dark Interface</h2>
+        <p>Full Light, Dark, and System appearance support across every screen, built-in viewer, widget, and the local Wi-Fi Transfer web page.</p>
+
+        <h2>5. Differentiate Without Color Alone</h2>
+        <p>When "Differentiate Without Color" is enabled in iOS Settings, status indicators (network route, storage alerts, conflicts, and errors) always pair color with explicit icons, shapes, and text badges.</p>
+
+        <h2>6. Sufficient Contrast</h2>
+        <p>DiskDock relies on semantic iOS colors and adapts text, borders, and badges when "Increase Contrast" is enabled.</p>
+
+        <h2>7. Reduced Motion</h2>
+        <p>When "Reduce Motion" is turned on, non-essential transitions and animated flourishes are disabled in favor of direct state updates.</p>
+
+        <h2>8. Captions &amp; Audio Descriptions</h2>
+        <p>Under <strong>Settings &rarr; Accessibility &amp; Playback</strong>, you can prefer Closed Captions/SDH (embedded tracks and sidecar <code>.srt</code> / <code>.vtt</code> files) and Audio Description tracks whenever provided by the media.</p>
+
+        <h2>9. Languages &amp; Right-to-Left (RTL)</h2>
+        <p>DiskDock is localized into 50 languages and regional variants, with automatic right-to-left (RTL) layout adaptation for Arabic, Hebrew, and Urdu while preserving technical file path readability.</p>
+
+        <h2>Report an Accessibility Barrier</h2>
+        <p>If any screen, reader, or action is difficult to use with your assistive technology, email <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a> with your device model, iOS/iPadOS version, and assistive setting.</p>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 kenjidev — DiskDock. <a href="./"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a> · <a href="support.html"><span data-lang="fr">Assistance</span><span data-lang="en">Support</span></a> · <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy Policy</span></a></p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('langToggle');
+      var stored = localStorage.getItem('dd-lang');
+      if (stored === 'en' || (!stored && navigator.language && navigator.language.toLowerCase().startsWith('en'))) {
+        document.body.classList.add('lang-en');
+        document.documentElement.lang = 'en';
+        btn.textContent = 'FR';
+      }
+      btn.addEventListener('click', function () {
+        var isEn = document.body.classList.toggle('lang-en');
+        localStorage.setItem('dd-lang', isEn ? 'en' : 'fr');
+        document.documentElement.lang = isEn ? 'en' : 'fr';
+        btn.textContent = isEn ? 'FR' : 'EN';
+      });
+    })();
+  </script>
+</body>
+</html>

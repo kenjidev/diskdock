@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Politique de confidentialité — DiskDock</title>
-  <meta name="description" content="Politique de confidentialité de l'application DiskDock pour iOS et iPadOS : zéro collecte de données, traitement 100 % local.">
+  <meta name="description" content="Comprendre où DiskDock enregistre vos fichiers, quelles connexions il établit, comment fonctionne le coffre privé chiffré et comment il utilise les autorisations iOS.">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -18,7 +18,8 @@
       <nav class="nav-links" aria-label="Navigation principale">
         <a href="./"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a>
         <a href="support.html"><span data-lang="fr">Assistance</span><span data-lang="en">Support</span></a>
-        <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a>
+        <a href="accessibility.html"><span data-lang="fr">Accessibilité</span><span data-lang="en">Accessibility</span></a>
+        <a href="privacy.html" aria-current="page"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a>
         <button class="lang-btn" id="langToggle" type="button" aria-label="Changer de langue">EN</button>
       </nav>
     </header>
@@ -28,81 +29,87 @@
         <div class="badge">Dernière mise à jour : 16 décembre 2026</div>
         <h1>Politique de confidentialité de DiskDock</h1>
         <div class="callout">
-          <strong>En résumé :</strong> DiskDock ne collecte, ne stocke sur un serveur tiers, ne vend et ne partage aucune donnée personnelle. Tous vos fichiers, identifiants et repères de lecture restent exclusivement entre votre appareil Apple et vos propres serveurs ou stockages.
+          DiskDock fonctionne localement sur votre appareil et se connecte uniquement aux services que vous choisissez. L'éditeur ne fournit aucun serveur intermédiaire pour vos fichiers.
         </div>
 
         <h2>1. Données collectées</h2>
         <p>DiskDock n'intègre aucun SDK publicitaire, aucun traceur comportemental, aucun outil d'analytique tiers et aucun compte utilisateur propriétaire. L'éditeur (<strong>kenjidev</strong>) n'a jamais accès à vos fichiers, adresses de NAS, mots de passe, requêtes de recherche ou historiques de lecture.</p>
 
-        <h2>2. Connexions réseau directes</h2>
+        <h2>2. Connexions réseau directes et transfert Wi-Fi local</h2>
         <ul>
-          <li><strong>NAS Synology DSM 7, serveurs WebDAV, catalogues OPDS/Komga et stockages compatibles S3 :</strong> les connexions sont établies directement depuis votre iPhone ou iPad vers les adresses que vous configurez.</li>
+          <li><strong>NAS Synology DSM 7, QNAP, UGREEN, serveurs WebDAV, catalogues OPDS/Komga et stockages compatibles S3 :</strong> les connexions sont établies directement depuis votre iPhone ou iPad vers les adresses que vous configurez.</li>
           <li><strong>Synology QuickConnect (optionnel) :</strong> uniquement lorsque vous choisissez de saisir un identifiant QuickConnect, DiskDock interroge le service officiel de résolution Synology (<code>global.quickconnect.to</code>) afin de découvrir l'adresse de votre NAS.</li>
-          <li><strong>Réseau local (Bonjour) :</strong> utilisé uniquement pour détecter vos NAS sur le réseau Wi-Fi local lorsque vous lancez manuellement un scan réseau.</li>
+          <li><strong>Réseau local et Bonjour :</strong> la découverte locale recherche les serveurs présents sur votre réseau local ou VPN.</li>
+          <li><strong>Transfert Wi-Fi ponctuel (désactivé par défaut) :</strong> uniquement lorsque vous démarrez explicitement une session dans Transferts, DiskDock ouvre un serveur HTTP local temporaire limité au dossier ou aux fichiers choisis, protégé par un code à 6 chiffres et une validation manuelle dans l'app. La session s'arrête automatiquement au verrouillage, au passage en arrière-plan ou après expiration et ne redémarre jamais seule.</li>
+          <li><strong>Téléchargements et extensions :</strong> un téléchargement contacte uniquement le serveur du lien choisi. Si vous utilisez Download Station, votre NAS reçoit le lien demandé. Les extensions Partager et Safari déposent temporairement les fichiers ou liens explicites dans le conteneur App Group local sans lire votre historique de navigation ni vos cookies Safari.</li>
         </ul>
 
-        <h2>3. Stockage local et sécurité</h2>
+        <h2>3. Stockage local, coffre privé et sauvegarde chiffrée</h2>
         <ul>
           <li>Vos mots de passe, jetons 2FA d'appareil de confiance, clés API Komga/OPDS et clés S3 sont enregistrés localement dans le <strong>Trousseau Apple (Keychain)</strong> protégé par le matériel de l'appareil.</li>
-          <li>L'index de recherche local (SQLite FTS5), les copies épinglées hors ligne, les signets et la progression de lecture BD/Manga sont cloisonnés par profil et conservés uniquement dans le conteneur chiffré de votre appareil.</li>
+          <li><strong>Coffre privé chiffré :</strong> vos documents et notes confidentiels du coffre sont chiffrés localement (AES-GCM, clé maître protégée par le trousseau biométrique), stockés hors du dossier public <code>Documents/</code> et exclus des sauvegardes iCloud, de l'app Fichiers, des widgets, de Siri, de Handoff, de l'OCR et du transfert Wi-Fi.</li>
+          <li><strong>Sauvegarde chiffrée des réglages :</strong> l'export des préférences et profils est chiffré par votre phrase secrète (AES-GCM + PBKDF2) et repose sur une liste blanche stricte qui exclut toujours les mots de passe, clés S3 (Access Key ID compris), clés API, jetons 2FA et liens signés.</li>
           <li>Face ID, Touch ID et le code de l'appareil sont évalués exclusivement par iOS/iPadOS via <code>LocalAuthentication</code> ; aucune donnée biométrique n'est lue ni stockée par DiskDock.</li>
         </ul>
 
         <h2>4. Caméra, Photothèque, OCR et Apple Intelligence</h2>
         <ul>
           <li><strong>Caméra :</strong> utilisée uniquement à votre demande pour numériser des documents en PDF.</li>
-          <li><strong>Photothèque :</strong> utilisée uniquement lorsque vous importez ou enregistrez explicitement des photos ou vidéos vers ou depuis votre NAS.</li>
-          <li><strong>OCR (Vision), nettoyage d'image, Live Text et Apple Intelligence (FoundationModels) :</strong> le recadrage et nettoyage des documents scannés, la reconnaissance de texte (PDF et bulles BD), le classement suggéré et les résumés de documents s'exécutent intégralement sur votre appareil (ou via un extrait local lorsque le modèle Apple Intelligence n'est pas disponible), sans aucun envoi vers un cloud externe.</li>
+          <li><strong>Photothèque :</strong> si vous autorisez l'accès à Photos, DiskDock peut importer ou sauvegarder vers l'emplacement choisi les photos et vidéos que vous sélectionnez ou autorisez, en lecture seule vis-à-vis de votre photothèque (aucune suppression dans Photos).</li>
+          <li><strong>OCR (Vision), nettoyage d'image, Live Text et Apple Intelligence (FoundationModels) :</strong> le recadrage et nettoyage des documents scannés, la reconnaissance de texte et les résumés de documents s'exécutent intégralement sur votre appareil (ou via un extrait local lorsque le modèle Apple Intelligence n'est pas disponible), sans aucun envoi vers un cloud externe.</li>
         </ul>
 
         <h2>5. Achats intégrés (Apple StoreKit) et Partage familial</h2>
-        <p>L'achat unique facultatif <strong>DiskDock Pro</strong> est traité exclusivement par Apple via l'App Store (StoreKit 2). <strong>kenjidev</strong> ne reçoit ni ne stocke aucune donnée bancaire, numéro de carte ou information de facturation personnelle. Lorsque le Partage familial est activé dans l'App Store, seul le droit d'utilisation de DiskDock Pro est partagé par Apple ; aucun identifiant NAS, fichier, signet ni réglage n'est partagé entre les membres.</p>
+        <p>L'achat unique facultatif <strong>DiskDock Pro</strong> est traité exclusivement par Apple via l'App Store (StoreKit 2). <strong>kenjidev</strong> ne reçoit ni ne stocke aucune donnée bancaire ou information de facturation personnelle. Lorsque le Partage familial est activé dans l'App Store, seul le droit d'utilisation de DiskDock Pro est partagé par Apple ; aucun identifiant NAS, fichier, coffre, signet ni réglage n'est partagé entre les membres.</p>
 
         <h2>6. Vos droits et contact</h2>
-        <p>Comme aucune donnée n'est collectée par l'éditeur (<strong>kenjidev</strong>), la suppression de l'application sur votre appareil efface immédiatement l'ensemble de l'index, des caches et des réglages locaux. Pour toute question relative à la confidentialité, contactez <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a>.</p>
+        <p>La suppression de DiskDock efface les données locales de l'application (y compris le coffre privé si aucune sauvegarde portable n'a été exportée) sans supprimer les copies déjà transférées sur un NAS, dans Photos ou dans un service cloud. Pour toute question relative à la confidentialité, contactez <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a>.</p>
       </div>
 
       <div data-lang="en">
         <div class="badge">Last updated: December 16, 2026</div>
         <h1>DiskDock Privacy Policy</h1>
         <div class="callout">
-          <strong>Summary:</strong> DiskDock does not collect, transmit to third-party servers, sell, or share any personal data. All files, credentials, and reading state remain strictly between your Apple device and the servers or storage providers you configure.
+          DiskDock runs locally on your device and connects only to the services you choose. The publisher operates no intermediary server for your files.
         </div>
 
         <h2>1. Data Collection</h2>
         <p>DiskDock contains no advertising SDKs, no third-party analytics, no tracking identifiers, and no proprietary cloud account. The publisher (<strong>kenjidev</strong>) never receives access to your files, server addresses, credentials, search queries, or reading history.</p>
 
-        <h2>2. Direct Network Connections</h2>
+        <h2>2. Direct Network Connections &amp; Local Wi-Fi Transfer</h2>
         <ul>
-          <li><strong>Synology DSM 7 NAS, WebDAV, OPDS/Komga catalogs, and S3-compatible storage:</strong> connections go directly from your iPhone or iPad to the endpoints you enter.</li>
+          <li><strong>Synology DSM 7, QNAP, UGREEN, WebDAV, OPDS/Komga catalogs, and S3-compatible storage:</strong> connections go directly from your iPhone or iPad to the endpoints you configure.</li>
           <li><strong>Synology QuickConnect (optional):</strong> only when you explicitly enter a QuickConnect ID does DiskDock contact Synology's official resolver (<code>global.quickconnect.to</code>) to locate your NAS endpoints.</li>
-          <li><strong>Local Network (Bonjour):</strong> used solely to discover NAS devices on your local Wi-Fi network when you manually trigger a LAN scan.</li>
+          <li><strong>Local network &amp; Bonjour:</strong> local discovery searches for servers on your local network or VPN.</li>
+          <li><strong>Opt-in Wi-Fi Transfer (disabled by default):</strong> only when you explicitly start a session under Transfers does DiskDock open a temporary local HTTP server restricted to the chosen receive folder or selected files, gated by a one-time 6-digit pairing code and explicit in-app approval. Sessions automatically stop on lock, backgrounding, or expiry and never restart on launch.</li>
+          <li><strong>Downloads &amp; extensions:</strong> downloads contact only the URL server you choose. If you send a URL to Download Station, your NAS receives that URL. The Share and Safari extensions stage only user-selected files or explicit links in the local App Group container and never read Safari cookies or browsing history.</li>
         </ul>
 
-        <h2>3. Local Storage &amp; Security</h2>
+        <h2>3. Local Storage, Private Vault &amp; Encrypted Backup</h2>
         <ul>
           <li>Passwords, trusted 2FA device tokens, Komga/OPDS API keys, and S3 secret keys are stored locally in the hardware-backed <strong>Apple Keychain</strong>.</li>
-          <li>The local full-text search index (SQLite FTS5), offline pinned copies, bookmarks, and comic/manga reading progress are scoped per profile and stay strictly inside your device's encrypted app container.</li>
+          <li><strong>Encrypted Private Vault:</strong> vault documents and confidential notes are encrypted on-device (AES-GCM, biometric Keychain master key), stored outside the public <code>Documents/</code> folder, and excluded from iCloud backups, the Files app, widgets, Siri, Handoff, OCR, and Wi-Fi Transfer.</li>
+          <li><strong>Encrypted Settings Backup:</strong> settings and profile exports are encrypted with your passphrase (AES-GCM + PBKDF2) using a strict allowlist that always excludes passwords, S3 keys (including Access Key ID), API keys, 2FA device tokens, and signed URLs.</li>
           <li>Face ID, Touch ID, and device passcode authentication are handled entirely by iOS/iPadOS via <code>LocalAuthentication</code>; DiskDock never reads or stores biometric data.</li>
         </ul>
 
         <h2>4. Camera, Photos, OCR &amp; Apple Intelligence</h2>
         <ul>
           <li><strong>Camera:</strong> accessed only when you choose to scan paper documents into PDF files.</li>
-          <li><strong>Photo Library:</strong> accessed only when you explicitly upload photos or videos to your NAS or save media to your library.</li>
-          <li><strong>OCR (Vision), image cleanup, Live Text &amp; Apple Intelligence (FoundationModels):</strong> scan auto-crop and cleanup, text recognition (PDF and comic speech bubbles), smart naming, and document summaries run 100% on-device (falling back to a local excerpt where Apple Intelligence is unavailable), with zero external cloud processing.</li>
+          <li><strong>Photo Library:</strong> with your permission, DiskDock can import or back up selected or authorized photos and videos to your chosen destination in read-only mode toward your photo library (DiskDock never deletes items from Apple Photos).</li>
+          <li><strong>OCR (Vision), image cleanup, Live Text &amp; Apple Intelligence (FoundationModels):</strong> scan auto-crop and cleanup, text recognition, and document summaries run 100% on-device (falling back to a local excerpt where Apple Intelligence is unavailable), with zero external cloud processing.</li>
         </ul>
 
         <h2>5. In-App Purchases (Apple StoreKit) &amp; Family Sharing</h2>
-        <p>The optional one-time <strong>DiskDock Pro</strong> purchase is processed exclusively by Apple via the App Store (StoreKit 2). <strong>kenjidev</strong> never receives or stores payment card details or personal billing data. When Family Sharing is enabled on the App Store, only the DiskDock Pro license entitlement is shared by Apple; no NAS credentials, files, bookmarks, or settings are ever shared across family members.</p>
+        <p>The optional one-time <strong>DiskDock Pro</strong> purchase is processed exclusively by Apple via the App Store (StoreKit 2). <strong>kenjidev</strong> never receives or stores payment card details or personal billing data. When Family Sharing is enabled on the App Store, only the DiskDock Pro license entitlement is shared by Apple; no NAS credentials, files, vault contents, bookmarks, or settings are ever shared across family members.</p>
 
         <h2>6. Contact</h2>
-        <p>Because no data is collected by the publisher (<strong>kenjidev</strong>), deleting DiskDock removes all local caches, indexes, and settings from your device. For any privacy inquiry, contact <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a>.</p>
+        <p>Deleting DiskDock removes local app data (including the Private Vault if no portable encrypted export was created) without deleting copies already transferred to a NAS, Photos, or a cloud provider. For any privacy inquiry, contact <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a>.</p>
       </div>
     </main>
 
     <footer>
-      <p>&copy; 2026 kenjidev — DiskDock. <a href="./"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a> · <a href="support.html"><span data-lang="fr">Assistance</span><span data-lang="en">Support</span></a></p>
+      <p>&copy; 2026 kenjidev — DiskDock. <a href="./"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a> · <a href="support.html"><span data-lang="fr">Assistance</span><span data-lang="en">Support</span></a> · <a href="accessibility.html"><span data-lang="fr">Accessibilité</span><span data-lang="en">Accessibility</span></a></p>
     </footer>
   </div>
   <script>
