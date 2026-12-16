@@ -27,7 +27,7 @@
       <div data-lang="fr">
         <div class="badge">Assistance DiskDock</div>
         <h1>Aide &amp; Démarrage rapide</h1>
-        <p>Besoin d'aide pour connecter votre NAS Synology, un serveur WebDAV ou un bucket S3 ? Contactez le support <strong>kenjidev</strong> à <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a>.</p>
+        <p>Besoin d'aide pour connecter votre NAS Synology, un serveur WebDAV, un catalogue OPDS/Komga ou un bucket S3 ? Contactez le support <strong>kenjidev</strong> à <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a>.</p>
 
         <h2>1. Connecter un NAS Synology DSM 7</h2>
         <ul>
@@ -37,18 +37,20 @@
           <li>La validation TLS système est active par défaut. Si votre NAS utilise un certificat auto-signé sur votre réseau local uniquement, vous pouvez activer l'option dédiée dans les réglages avancés du profil.</li>
         </ul>
 
-        <h2>2. Connecter WebDAV, S3 ou Fichiers</h2>
+        <h2>2. Connecter WebDAV, S3, OPDS/Komga ou Fichiers</h2>
         <ul>
           <li><strong>WebDAV :</strong> saisissez l'URL HTTPS de votre serveur (Synology WebDAV, Nextcloud, OwnCloud) et vos identifiants.</li>
           <li><strong>Stockage S3 :</strong> renseignez l'endpoint HTTPS, le nom du bucket, la région ainsi que votre Access Key et Secret Key (signature AWS SigV4 effectuée localement sur l'appareil).</li>
+          <li><strong>Catalogue OPDS / Komga :</strong> saisissez l'URL de votre flux OPDS 1.2 ou OPDS 2.0 (par exemple <code>https://komga.local/opds/v1.2/catalog</code> ou <code>/opds/v2/catalog</code>), en accès public, avec authentification Basic ou avec une clé API Komga (<code>X-API-Key</code>). Les catalogues OPDS sont ouverts en lecture seule avec recherche OpenSearch et streaming de pages OPDS-PSE lorsque le serveur le propose.</li>
           <li><strong>Fichiers / iCloud Drive / support externe :</strong> importez des documents ou ouvrez un dossier via le sélecteur système Fichiers d'iOS.</li>
         </ul>
 
-        <h2>3. Double panneau, Scanner OCR et Lecteur BD / Manga</h2>
+        <h2>3. Double panneau, Scanner OCR, Annotateur PDF et Lecteur BD / Manga</h2>
         <ul>
           <li><strong>Double panneau adaptatif :</strong> sur iPad et grandes fenêtres, affichez deux sources côte à côte pour comparer, copier ou déplacer des fichiers avec vérification d'intégrité.</li>
-          <li><strong>Scanner OCR :</strong> utilisez <strong>Scanner des documents</strong> dans le menu d'actions pour créer un PDF recherchable multipage et l'enregistrer dans le dossier de destination de votre choix.</li>
-          <li><strong>Lecteur BD &amp; Manga :</strong> ouvrez directement les albums <code>.cbz</code> et les archives <code>.cbr</code> non compressées (page simple, double page, mode automatique, défilement vertical, sens manga de droite à gauche, chapitres, signets et option d'amélioration locale pour les scans basse définition). Les archives RAR compressées ou solides peuvent être ouvertes avec une application tierce via <strong>Ouvrir avec</strong>.</li>
+          <li><strong>Scanner OCR avec nettoyage automatique :</strong> utilisez <strong>Scanner des documents</strong> dans le menu d'actions pour recadrer, redresser et nettoyer automatiquement vos pages sur l'appareil (Automatique, Noir et blanc net, Couleur améliorée ou Original), pivoter une page si besoin, créer un PDF recherchable multipage et l'enregistrer dans le dossier choisi.</li>
+          <li><strong>Lecteur et annotateur PDF intégré :</strong> ouvrez n'importe quel PDF pour rechercher dans le texte, écrire ou dessiner au doigt ou à l'Apple Pencil, surligner, ajouter des notes texte, puis enregistrer dans le dossier source (avec contrôle de version distante) ou enregistrer une copie sans écraser l'original.</li>
+          <li><strong>Bibliothèque &amp; lecteur BD / Manga intégré :</strong> retrouvez vos lectures en cours, séries et albums dans l'onglet <strong>BD &amp; Mangas</strong> pour les fichiers <code>.cbz</code>, les archives <code>.cbr</code> non compressées et les serveurs OPDS/Komga (lecture case par case automatique, page simple, double page, mode automatique, défilement vertical, sens manga de droite à gauche, chapitres, signets, filtres d'image, amélioration locale optionnelle des scans basse définition et Live Text sur l'appareil). Les archives RAR compressées ou solides peuvent être ouvertes avec une application tierce via <strong>Ouvrir avec</strong>.</li>
           <li><strong>Siri &amp; Raccourcis :</strong> dites <em>"Scanner un document avec DiskDock"</em> ou <em>"Chercher dans DiskDock"</em>. Si un profil est verrouillé, le déverrouillage est exigé avant l'accès aux documents.</li>
         </ul>
 
@@ -70,7 +72,7 @@
       <div data-lang="en">
         <div class="badge">DiskDock Support</div>
         <h1>Help &amp; Quick Start</h1>
-        <p>Need help connecting your Synology NAS, WebDAV server, or S3 bucket? Contact <strong>kenjidev</strong> support at <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a>.</p>
+        <p>Need help connecting your Synology NAS, WebDAV server, OPDS/Komga catalog, or S3 bucket? Contact <strong>kenjidev</strong> support at <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a>.</p>
 
         <h2>1. Connect a Synology DSM 7 NAS</h2>
         <ul>
@@ -80,18 +82,20 @@
           <li>System TLS verification is enabled by default. If your NAS uses a self-signed certificate on your local network only, enable the dedicated local certificate option in the profile's advanced settings.</li>
         </ul>
 
-        <h2>2. Connect WebDAV, S3, or Files</h2>
+        <h2>2. Connect WebDAV, S3, OPDS/Komga, or Files</h2>
         <ul>
           <li><strong>WebDAV:</strong> enter your HTTPS endpoint (Synology WebDAV, Nextcloud, OwnCloud) and credentials.</li>
           <li><strong>S3 Storage:</strong> enter the HTTPS endpoint, bucket name, region, Access Key, and Secret Key (AWS SigV4 signing runs on-device).</li>
+          <li><strong>OPDS / Komga Catalog:</strong> enter your OPDS 1.2 or OPDS 2.0 feed URL (for example <code>https://komga.local/opds/v1.2/catalog</code> or <code>/opds/v2/catalog</code>), with public access, HTTP Basic auth, or a Komga API key (<code>X-API-Key</code>). OPDS catalogs stay strictly read-only with OpenSearch support and OPDS-PSE page streaming when supported by the server.</li>
           <li><strong>Files / iCloud Drive / External Storage:</strong> import files or open a folder using the native iOS Files picker.</li>
         </ul>
 
-        <h2>3. Dual-Pane, OCR Scanner &amp; Comic / Manga Reader</h2>
+        <h2>3. Dual-Pane, OCR Scanner, PDF Annotator &amp; Comic / Manga Reader</h2>
         <ul>
           <li><strong>Adaptive Dual-Pane:</strong> on iPad and wide windows, open two sources side by side to compare, copy, or move files with content integrity verification.</li>
-          <li><strong>OCR Scanner:</strong> select <strong>Scan Documents</strong> from the action menu to capture multi-page searchable PDFs and save them directly to any folder.</li>
-          <li><strong>Comic &amp; Manga Reader:</strong> open <code>.cbz</code> and uncompressed <code>.cbr</code> albums directly (single-page, two-page spread, automatic, vertical scroll, right-to-left manga direction, chapters, bookmarks, and optional local enhancement for low-resolution scans). Compressed or solid RAR archives can be opened in another app via <strong>Open With</strong>.</li>
+          <li><strong>Auto-Clean OCR Scanner:</strong> select <strong>Scan Documents</strong> from the action menu to auto-crop, deskew, and clean scanned pages on-device (Auto, Crisp B&amp;W, Enhanced Color, or Original), rotate individual pages, create multi-page searchable PDFs, and save them directly to any folder.</li>
+          <li><strong>Built-In PDF Viewer &amp; Annotator:</strong> open any PDF to search text, draw or write with your finger or Apple Pencil, highlight passages, add editable text notes, and save back to the source folder (with remote version checks) or save a separate copy without overwriting the original.</li>
+          <li><strong>Built-In Comic &amp; Manga Library &amp; Reader:</strong> browse ongoing reading, series, and albums in the <strong>Comics &amp; Manga</strong> tab across <code>.cbz</code>, uncompressed <code>.cbr</code>, and OPDS/Komga feeds (automatic panel-by-panel reading, single-page, two-page spread, automatic, vertical scroll, right-to-left manga direction, chapters, bookmarks, image filters, optional local enhancement for low-resolution scans, and on-device Live Text). Compressed or solid RAR archives can be opened in another app via <strong>Open With</strong>.</li>
           <li><strong>Siri &amp; Shortcuts:</strong> ask Siri to scan a document or search in DiskDock. Locked profiles always require authentication before any file is accessed.</li>
         </ul>
 
