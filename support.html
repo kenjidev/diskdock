@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Assistance — DiskDock</title>
-  <meta name="description" content="Assistance, guide de démarrage rapide et FAQ pour l'application DiskDock (iOS, iPhone Duo et iPadOS).">
+  <meta name="description" content="Assistance, guide de démarrage rapide, accessibilité et FAQ pour l'application DiskDock sur iPhone et iPad.">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -15,11 +15,11 @@
         <img src="icon.png" alt="DiskDock">
         <span>DiskDock</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Navigation principale">
         <a href="./"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a>
         <a href="support.html"><span data-lang="fr">Assistance</span><span data-lang="en">Support</span></a>
         <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a>
-        <button class="lang-btn" id="langToggle" type="button">EN</button>
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Changer de langue">EN</button>
       </nav>
     </header>
 
@@ -31,31 +31,40 @@
 
         <h2>1. Connecter un NAS Synology DSM 7</h2>
         <ul>
-          <li>Ouvrez le menu <strong>NAS &amp; Clouds</strong> puis choisissez <strong>Ajouter une source</strong> &rarr; <strong>Synology DSM 7</strong>.</li>
-          <li>Utilisez <strong>Scanner le réseau local</strong> pour détecter automatiquement votre NAS (Bonjour), ou saisissez son adresse LAN/VPN/HTTPS (ex. <code>https://192.168.1.50:5001</code>) ou votre <strong>QuickConnect ID</strong>.</li>
-          <li>Si la double authentification (2FA) est activée sur DSM, saisissez votre code OTP à 6 chiffres et activez <strong>Se souvenir de cet appareil</strong> pour enregistrer un jeton de confiance dans le Trousseau Apple.</li>
-          <li>Si votre NAS utilise un certificat auto-signé sur votre réseau local uniquement, activez l'option dédiée dans les réglages du profil.</li>
+          <li>Ouvrez <strong>Emplacements</strong> puis choisissez <strong>Ajouter un serveur</strong> &rarr; <strong>Synology DSM 7</strong>.</li>
+          <li>Utilisez <strong>Scanner le réseau local</strong> pour détecter votre NAS (Bonjour), ou saisissez son adresse LAN/VPN/HTTPS (ex. <code>https://192.168.1.50:5001</code>) ou votre <strong>QuickConnect ID</strong>.</li>
+          <li>Si la double authentification (2FA) est activée sur DSM, saisissez votre code OTP à 6 chiffres et activez <strong>Faire confiance à cet appareil</strong> si vous souhaitez mémoriser le jeton d'appareil dans le Trousseau Apple. Vous pouvez supprimer cette mémorisation à tout moment via <strong>Oublier cet appareil dans DiskDock</strong>.</li>
+          <li>La validation TLS système est active par défaut. Si votre NAS utilise un certificat auto-signé sur votre réseau local uniquement, vous pouvez activer l'option dédiée dans les réglages avancés du profil.</li>
         </ul>
 
-        <h2>2. Connecter WebDAV, S3 ou Fichiers.app</h2>
+        <h2>2. Connecter WebDAV, S3 ou Fichiers</h2>
         <ul>
           <li><strong>WebDAV :</strong> saisissez l'URL HTTPS de votre serveur (Synology WebDAV, Nextcloud, OwnCloud) et vos identifiants.</li>
-          <li><strong>Stockage S3 :</strong> renseignez l'endpoint HTTPS, le nom du bucket, la région ainsi que votre Access Key et Secret Key (signature AWS SigV4 effectuée localement).</li>
-          <li><strong>Fichiers.app / iCloud Drive / USB-C :</strong> importez des fichiers ou montez directement un dossier externe via le sélecteur système iOS.</li>
+          <li><strong>Stockage S3 :</strong> renseignez l'endpoint HTTPS, le nom du bucket, la région ainsi que votre Access Key et Secret Key (signature AWS SigV4 effectuée localement sur l'appareil).</li>
+          <li><strong>Fichiers / iCloud Drive / support externe :</strong> importez des documents ou ouvrez un dossier via le sélecteur système Fichiers d'iOS.</li>
         </ul>
 
-        <h2>3. Double panneau (iPad &amp; iPhone Duo), Scanner OCR et Siri</h2>
+        <h2>3. Double panneau, Scanner OCR et Lecteur BD / Manga</h2>
         <ul>
-          <li><strong>Double panneau :</strong> sur iPad et iPhone Duo déplié, affichez deux sources indépendantes côte à côte et glissez-déposez vos fichiers d'un panneau à l'autre.</li>
-          <li><strong>Scanner OCR :</strong> touchez l'icône scanner pour numériser plusieurs pages en PDF recherchable et l'enregistrer directement sur le dossier NAS de votre choix.</li>
-          <li><strong>Siri &amp; Raccourcis :</strong> dites <em>"Scanner un document avec DiskDock"</em> ou <em>"Chercher dans DiskDock"</em>, et associez les actions au bouton Action ou au Centre de contrôle.</li>
+          <li><strong>Double panneau adaptatif :</strong> sur iPad et grandes fenêtres, affichez deux sources côte à côte pour comparer, copier ou déplacer des fichiers avec vérification d'intégrité.</li>
+          <li><strong>Scanner OCR :</strong> utilisez <strong>Scanner des documents</strong> dans le menu d'actions pour créer un PDF recherchable multipage et l'enregistrer dans le dossier de destination de votre choix.</li>
+          <li><strong>Lecteur BD &amp; Manga :</strong> ouvrez directement les albums <code>.cbz</code> et les archives <code>.cbr</code> non compressées (page simple, double page, mode automatique, défilement vertical, sens manga de droite à gauche, chapitres, signets et option d'amélioration locale pour les scans basse définition). Les archives RAR compressées ou solides peuvent être ouvertes avec une application tierce via <strong>Ouvrir avec</strong>.</li>
+          <li><strong>Siri &amp; Raccourcis :</strong> dites <em>"Scanner un document avec DiskDock"</em> ou <em>"Chercher dans DiskDock"</em>. Si un profil est verrouillé, le déverrouillage est exigé avant l'accès aux documents.</li>
         </ul>
 
-        <h2>4. DiskDock Pro et restauration des achats</h2>
-        <p>DiskDock Pro est un achat unique à vie (sans abonnement) géré directement par l'App Store d'Apple et compatible avec le Partage familial. Pour restaurer votre achat sur un nouvel iPhone ou iPad, ouvrez <strong>Réglages &rarr; DiskDock Pro &rarr; Restaurer mes achats</strong>.</p>
+        <h2>4. Accessibilité</h2>
+        <ul>
+          <li><strong>Navigation et voix :</strong> prise en charge de VoiceOver, du Contrôle vocal et des raccourcis clavier.</li>
+          <li><strong>Affichage :</strong> adaptation automatique à Police plus grande (200 % et plus), à l'Interface sombre, à Contraste suffisant, à Différencier sans couleur seule et aux Animations réduites.</li>
+          <li><strong>Médias :</strong> dans <strong>Réglages &rarr; Accessibilité et lecture</strong>, activez les sous-titres codés/SDH (y compris les fichiers <code>.srt</code> et <code>.vtt</code> placés à côté d'une vidéo) et la préférence de piste de descriptions audio lorsqu'elle est fournie par le média.</li>
+        </ul>
 
-        <h2>5. Signaler un problème</h2>
-        <p>Envoyez un e-mail à <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a> en précisant votre modèle d'iPhone/iPad, la version d'iOS/iPadOS, la version de DSM (ex. DSM 7.2) et le message d'erreur constaté.</p>
+        <h2>5. DiskDock Pro, restauration et Partage familial</h2>
+        <p>DiskDock Pro est un achat intégré unique (sans abonnement) traité par l'App Store d'Apple au tarif affiché dans votre pays. Pour restaurer votre achat sur un autre iPhone ou iPad, ouvrez <strong>Réglages &rarr; DiskDock Pro &rarr; Restaurer mes achats</strong>.</p>
+        <p>Si le Partage familial est activé pour l'achat dans l'App Store, le droit DiskDock Pro peut être partagé avec les membres de votre groupe familial sans jamais partager vos identifiants NAS, vos fichiers, vos favoris ni votre progression de lecture. Consultez le <a href="https://support.apple.com/fr-fr/108774" rel="noopener">guide Apple sur le partage des achats</a> pour vérifier vos réglages iOS.</p>
+
+        <h2>6. Signaler un problème</h2>
+        <p>Envoyez un e-mail à <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a> en précisant votre modèle d'iPhone ou d'iPad, la version d'iOS/iPadOS, la version de DSM (ex. DSM 7.2) et les étapes pour reproduire le problème.</p>
       </div>
 
       <div data-lang="en">
@@ -65,31 +74,40 @@
 
         <h2>1. Connect a Synology DSM 7 NAS</h2>
         <ul>
-          <li>Open the <strong>NAS &amp; Clouds</strong> hub and tap <strong>Add Source</strong> &rarr; <strong>Synology DSM 7</strong>.</li>
-          <li>Use <strong>Scan Local Network</strong> for Bonjour discovery, or enter your LAN/VPN/HTTPS address (e.g. <code>https://192.168.1.50:5001</code>) or <strong>QuickConnect ID</strong>.</li>
-          <li>If 2FA is enabled on DSM, enter your 6-digit OTP code and enable <strong>Remember this device</strong> to store a trusted device token in Apple Keychain.</li>
-          <li>If your NAS uses a self-signed TLS certificate on your local network only, enable the local LAN trust toggle on the profile.</li>
+          <li>Open <strong>Locations</strong> and choose <strong>Add Server</strong> &rarr; <strong>Synology DSM 7</strong>.</li>
+          <li>Use <strong>Scan Local Network</strong> for Bonjour discovery, or enter your LAN/VPN/HTTPS address (for example <code>https://192.168.1.50:5001</code>) or your <strong>QuickConnect ID</strong>.</li>
+          <li>If 2FA is enabled on DSM, enter your 6-digit OTP code and enable <strong>Trust this device</strong> to store the trusted device token in Apple Keychain. You can clear this local token anytime via <strong>Forget this device in DiskDock</strong>.</li>
+          <li>System TLS verification is enabled by default. If your NAS uses a self-signed certificate on your local network only, enable the dedicated local certificate option in the profile's advanced settings.</li>
         </ul>
 
-        <h2>2. Connect WebDAV, S3, or Files.app</h2>
+        <h2>2. Connect WebDAV, S3, or Files</h2>
         <ul>
           <li><strong>WebDAV:</strong> enter your HTTPS endpoint (Synology WebDAV, Nextcloud, OwnCloud) and credentials.</li>
-          <li><strong>S3 Storage:</strong> enter the HTTPS endpoint, bucket name, region, Access Key, and Secret Key (AWS SigV4 signing runs locally).</li>
-          <li><strong>Files.app / iCloud Drive / USB-C:</strong> import files or mount an external folder via the native iOS document picker.</li>
+          <li><strong>S3 Storage:</strong> enter the HTTPS endpoint, bucket name, region, Access Key, and Secret Key (AWS SigV4 signing runs on-device).</li>
+          <li><strong>Files / iCloud Drive / External Storage:</strong> import files or open a folder using the native iOS Files picker.</li>
         </ul>
 
-        <h2>3. Dual-Pane (iPad &amp; Foldable Duo), OCR Scanner &amp; Siri</h2>
+        <h2>3. Dual-Pane, OCR Scanner &amp; Comic / Manga Reader</h2>
         <ul>
-          <li><strong>Dual-Pane:</strong> on iPad and unfolded dual-screen devices, browse two sources side by side and drag and drop files between panes.</li>
-          <li><strong>OCR Scanner:</strong> tap the scanner button to capture multi-page searchable PDFs and save them straight to any NAS folder.</li>
-          <li><strong>Siri &amp; Shortcuts:</strong> ask Siri to scan a document or search in DiskDock, or assign DiskDock actions to the Action Button.</li>
+          <li><strong>Adaptive Dual-Pane:</strong> on iPad and wide windows, open two sources side by side to compare, copy, or move files with content integrity verification.</li>
+          <li><strong>OCR Scanner:</strong> select <strong>Scan Documents</strong> from the action menu to capture multi-page searchable PDFs and save them directly to any folder.</li>
+          <li><strong>Comic &amp; Manga Reader:</strong> open <code>.cbz</code> and uncompressed <code>.cbr</code> albums directly (single-page, two-page spread, automatic, vertical scroll, right-to-left manga direction, chapters, bookmarks, and optional local enhancement for low-resolution scans). Compressed or solid RAR archives can be opened in another app via <strong>Open With</strong>.</li>
+          <li><strong>Siri &amp; Shortcuts:</strong> ask Siri to scan a document or search in DiskDock. Locked profiles always require authentication before any file is accessed.</li>
         </ul>
 
-        <h2>4. DiskDock Pro &amp; Restoring Purchases</h2>
-        <p>DiskDock Pro is a one-time lifetime unlock (no subscription) processed by the Apple App Store with Family Sharing support. To restore your purchase on a new iPhone or iPad, open <strong>Settings &rarr; DiskDock Pro &rarr; Restore Purchases</strong>.</p>
+        <h2>4. Accessibility</h2>
+        <ul>
+          <li><strong>Navigation &amp; Voice:</strong> full support for VoiceOver, Voice Control, and hardware keyboard navigation.</li>
+          <li><strong>Display:</strong> adapts automatically to Larger Text (200%+), Dark Interface, Sufficient Contrast, Differentiate Without Color Alone, and Reduce Motion.</li>
+          <li><strong>Media:</strong> under <strong>Settings &rarr; Accessibility &amp; Playback</strong>, enable Closed Captions/SDH (including sidecar <code>.srt</code> and <code>.vtt</code> files placed next to a video) and prefer Audio Description tracks whenever provided by the media.</li>
+        </ul>
 
-        <h2>5. Report an Issue</h2>
-        <p>Email <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a> with your device model, iOS/iPadOS version, DSM version, and steps to reproduce the issue.</p>
+        <h2>5. DiskDock Pro, Restore &amp; Family Sharing</h2>
+        <p>DiskDock Pro is a one-time in-app purchase (no subscription) processed by Apple at the local price displayed in the App Store. To restore your purchase on another iPhone or iPad, open <strong>Settings &rarr; DiskDock Pro &rarr; Restore Purchases</strong>.</p>
+        <p>When Family Sharing is enabled for the purchase on the App Store, the DiskDock Pro entitlement can be shared with your family group while keeping every member's NAS credentials, files, favorites, and reading progress strictly private. See Apple's <a href="https://support.apple.com/en-us/108774" rel="noopener">purchase sharing guide</a> to check your iOS settings.</p>
+
+        <h2>6. Report an Issue</h2>
+        <p>Email <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a> with your iPhone or iPad model, iOS/iPadOS version, DSM version, and steps to reproduce the issue.</p>
       </div>
     </main>
 
@@ -103,11 +121,13 @@
       var stored = localStorage.getItem('dd-lang');
       if (stored === 'en' || (!stored && navigator.language && navigator.language.toLowerCase().startsWith('en'))) {
         document.body.classList.add('lang-en');
+        document.documentElement.lang = 'en';
         btn.textContent = 'FR';
       }
       btn.addEventListener('click', function () {
         var isEn = document.body.classList.toggle('lang-en');
         localStorage.setItem('dd-lang', isEn ? 'en' : 'fr');
+        document.documentElement.lang = isEn ? 'en' : 'fr';
         btn.textContent = isEn ? 'FR' : 'EN';
       });
     })();

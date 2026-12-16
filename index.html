@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DiskDock — Client NAS Synology &amp; Cloud pour iPhone, iPhone Duo et iPad</title>
-  <meta name="description" content="Gestionnaire de fichiers natif iOS et iPadOS pour NAS Synology DSM 7, WebDAV, S3 et Fichiers.app. Double panneau multi-NAS, Face ID, scanner OCR et Apple Intelligence 100 % sur l'appareil.">
+  <title>DiskDock — Client NAS Synology &amp; Cloud pour iPhone et iPad</title>
+  <meta name="description" content="Accédez aux fichiers de votre NAS Synology DSM 7, de vos serveurs WebDAV et stockages S3 depuis votre iPhone ou votre iPad. Scanner OCR, lecteur BD/Manga, accessibilité complète et zéro collecte de données.">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -15,22 +15,22 @@
         <img src="icon.png" alt="DiskDock">
         <span>DiskDock</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Navigation principale">
         <a href="./"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a>
         <a href="support.html"><span data-lang="fr">Assistance</span><span data-lang="en">Support</span></a>
         <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a>
-        <button class="lang-btn" id="langToggle" type="button">EN</button>
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Changer de langue">EN</button>
       </nav>
     </header>
 
     <section class="hero">
       <img class="hero-icon" src="icon.png" alt="Icône DiskDock">
       <div class="hero-copy">
-        <div class="badge">iOS 26+ · iPadOS 26+ · iPhone Duo</div>
-        <h1 data-lang="fr">Vos NAS Synology et stockages cloud, nativement sur iPhone et iPad.</h1>
-        <h1 data-lang="en">Your Synology NAS and cloud drives, natively on iPhone and iPad.</h1>
-        <p class="lead" data-lang="fr">DiskDock est un gestionnaire de fichiers natif SwiftUI conçu pour remplacer les clients vieillissants : multi-NAS simultané, double panneau adaptatif, scanner OCR, lecteurs intégrés et zéro collecte de données.</p>
-        <p class="lead" data-lang="en">DiskDock is a native SwiftUI file manager built for Synology DSM 7, WebDAV, S3, and Files.app: simultaneous multi-NAS browsing, adaptive dual-pane, on-device OCR scanner, built-in viewers, and zero data collection.</p>
+        <div class="badge">iOS 26+ · iPadOS 26+</div>
+        <h1 data-lang="fr">Accédez aux fichiers de votre NAS depuis votre iPhone ou votre iPad.</h1>
+        <h1 data-lang="en">Access your NAS files from your iPhone or iPad.</h1>
+        <p class="lead" data-lang="fr">DiskDock est un gestionnaire de fichiers natif SwiftUI pour Synology DSM 7, WebDAV, S3 et Fichiers. Numérisez un document en PDF recherchable, lisez vos BD et mangas, et choisissez exactement où ranger chaque fichier, sans aucune collecte de données.</p>
+        <p class="lead" data-lang="en">DiskDock is a native SwiftUI file manager for Synology DSM 7, WebDAV, S3, and Files. Scan paper documents into searchable PDFs, read comics and manga, and choose exactly where every file goes, with zero data collection.</p>
         <div class="actions">
           <a class="btn btn-primary" href="support.html"><span data-lang="fr">Guide &amp; Assistance</span><span data-lang="en">Guide &amp; Support</span></a>
           <a class="btn btn-secondary" href="privacy.html"><span data-lang="fr">Politique de confidentialité</span><span data-lang="en">Privacy Policy</span></a>
@@ -40,54 +40,66 @@
 
     <section class="grid">
       <article class="card">
-        <h3 data-lang="fr">Multi-NAS Synology DSM 7</h3>
-        <h3 data-lang="en">Multi-NAS Synology DSM 7</h3>
-        <p data-lang="fr">Connexion directe LAN, VPN, HTTPS ou QuickConnect, authentification 2FA avec appareil de confiance, découverte réseau Bonjour et réveil Wake-on-LAN.</p>
-        <p data-lang="en">Direct LAN, VPN, HTTPS, or QuickConnect routing, 2FA with trusted device tokens, Bonjour LAN discovery, and Wake-on-LAN.</p>
+        <h3 data-lang="fr">NAS Synology DSM 7</h3>
+        <h3 data-lang="en">Synology DSM 7 NAS</h3>
+        <p data-lang="fr">Connexion directe en réseau local, VPN, HTTPS ou via QuickConnect (optionnel), double authentification 2FA avec appareil de confiance, découverte Bonjour et Wake-on-LAN.</p>
+        <p data-lang="en">Direct LAN, VPN, HTTPS, or optional QuickConnect routing, 2FA with trusted device tokens, Bonjour local discovery, and Wake-on-LAN.</p>
       </article>
       <article class="card">
-        <h3 data-lang="fr">Double panneau iPad &amp; iPhone Duo</h3>
-        <h3 data-lang="en">Dual-Pane for iPad &amp; Foldable Duo</h3>
-        <p data-lang="fr">Interface adaptative pensée pour iPhone, iPhone pliable (50/50 centré) et iPad Pro : glisser-déposer direct d'un NAS à un autre ou vers vos dossiers locaux.</p>
-        <p data-lang="en">Adaptive layout tailored for iPhone, foldable dual-screen devices (50/50 split), and iPad Pro with direct drag and drop across sources.</p>
+        <h3 data-lang="fr">Double panneau adaptatif</h3>
+        <h3 data-lang="en">Adaptive Dual-Pane</h3>
+        <p data-lang="fr">Sur iPad et grands écrans, travaillez dans deux dossiers côte à côte avec glisser-déposer typé et vérification d'intégrité avant toute suppression lors d'un déplacement entre sources.</p>
+        <p data-lang="en">On iPad and wide windows, browse two folders side by side with typed drag and drop and content integrity checks before removing an original during cross-source moves.</p>
       </article>
       <article class="card">
-        <h3 data-lang="fr">WebDAV, S3 &amp; Fichiers.app</h3>
-        <h3 data-lang="en">WebDAV, S3 &amp; Files.app</h3>
-        <p data-lang="fr">Ajoutez vos serveurs WebDAV/Nextcloud, buckets compatibles S3 (signature AWS SigV4 native) et dossiers locaux ou iCloud Drive dans une seule interface.</p>
-        <p data-lang="en">Connect WebDAV/Nextcloud servers, S3-compatible buckets (native AWS SigV4), and local or iCloud Drive folders side by side.</p>
+        <h3 data-lang="fr">WebDAV, S3 et Fichiers</h3>
+        <h3 data-lang="en">WebDAV, S3, and Files</h3>
+        <p data-lang="fr">Ajoutez vos serveurs WebDAV/Nextcloud, stockages compatibles S3 (signature AWS SigV4 locale) et accédez à vos dossiers locaux ou iCloud Drive via le sélecteur système Fichiers.</p>
+        <p data-lang="en">Connect WebDAV/Nextcloud servers, S3-compatible buckets (on-device AWS SigV4 signing), and local or iCloud Drive folders through the native iOS Files picker.</p>
       </article>
       <article class="card">
-        <h3 data-lang="fr">Scanner OCR &amp; Création PDF</h3>
-        <h3 data-lang="en">OCR Scanner &amp; PDF Creation</h3>
-        <p data-lang="fr">Numérisez vos documents papier en PDF recherchable grâce à Vision OCR sur l'appareil, renommage intelligent et enregistrement direct sur le NAS.</p>
-        <p data-lang="en">Scan paper documents into searchable PDFs with on-device Vision OCR, smart naming suggestions, and direct upload to your NAS.</p>
+        <h3 data-lang="fr">Scanner OCR &amp; PDF recherchable</h3>
+        <h3 data-lang="en">OCR Scanner &amp; Searchable PDF</h3>
+        <p data-lang="fr">Numérisez plusieurs pages en PDF avec couche de texte recherchable (Vision sur l'appareil), nom modifiable et enregistrement direct dans le dossier choisi.</p>
+        <p data-lang="en">Scan multi-page documents into searchable PDFs with an embedded Vision OCR text layer, editable filename, and direct save to the destination folder.</p>
       </article>
       <article class="card">
-        <h3 data-lang="fr">Siri &amp; Apple Intelligence locaux</h3>
-        <h3 data-lang="en">On-Device Siri &amp; Apple Intelligence</h3>
-        <p data-lang="fr">Raccourcis Siri et bouton Action pour scanner ou rechercher un document, plus résumés intelligents exécutés 100 % localement sur l'appareil.</p>
-        <p data-lang="en">Siri Shortcuts and Action Button support to scan or search files, plus smart document summaries running 100% on-device.</p>
+        <h3 data-lang="fr">Lecteur BD &amp; Manga intégré</h3>
+        <h3 data-lang="en">Built-In Comic &amp; Manga Reader</h3>
+        <p data-lang="fr">Lecture des albums CBZ et des archives CBR non compressées : page simple, double page, mode manga de droite à gauche, défilement vertical, chapitres, signets, reprise par profil et amélioration locale optionnelle des scans basse définition. Les archives RAR compressées ou solides restent ouvrables via "Ouvrir avec".</p>
+        <p data-lang="en">Read CBZ and uncompressed CBR albums with single-page, two-page spread, right-to-left manga mode, vertical scroll, chapters, bookmarks, per-profile resume, and optional on-device scan enhancement. Compressed or solid RAR archives can be opened via "Open With".</p>
+      </article>
+      <article class="card">
+        <h3 data-lang="fr">Accessibilité iOS complète</h3>
+        <h3 data-lang="en">Full iOS Accessibility</h3>
+        <p data-lang="fr">Conçu pour VoiceOver, Contrôle vocal, Police plus grande (200 % et plus), Interface sombre, Différencier sans couleur seule, Contraste suffisant, Animations réduites, Sous-titres intégrés et fichiers .srt/.vtt, ainsi que les Descriptions audio.</p>
+        <p data-lang="en">Built for VoiceOver, Voice Control, Larger Text (200%+), Dark Interface, Differentiate Without Color Alone, Sufficient Contrast, Reduce Motion, Closed Captions with .srt/.vtt sidecars, and Audio Descriptions.</p>
+      </article>
+      <article class="card">
+        <h3 data-lang="fr">Siri &amp; Résumés sur l'appareil</h3>
+        <h3 data-lang="en">Siri &amp; On-Device Summaries</h3>
+        <p data-lang="fr">Raccourcis Siri pour scanner, rechercher ou consulter l'état du NAS, et résumés locaux sur les appareils et langues pris en charge par Apple Intelligence (avec extrait local de secours autrement).</p>
+        <p data-lang="en">Siri Shortcuts to scan, search, or check NAS status, plus local summaries on Apple Intelligence supported devices and languages (with an on-device excerpt fallback otherwise).</p>
       </article>
       <article class="card">
         <h3 data-lang="fr">Sécurité &amp; Confidentialité</h3>
-        <h3 data-lang="en">Security &amp; Privacy First</h3>
-        <p data-lang="fr">Verrouillage Face ID / Touch ID, trousseau Apple matériel, floutage dans le sélecteur d'apps, zéro compte tiers et aucune télémétrie.</p>
-        <p data-lang="en">Face ID / Touch ID lock, Apple Keychain storage, app-switcher privacy blur, no third-party accounts, and zero telemetry.</p>
+        <h3 data-lang="en">Security &amp; Privacy</h3>
+        <p data-lang="fr">Verrouillage Face ID / Touch ID ou code de l'appareil, Trousseau Apple matériel, masquage dans le sélecteur d'applications, index local cloisonné par profil et zéro télémétrie.</p>
+        <p data-lang="en">Face ID / Touch ID or device passcode lock, Apple Keychain storage, app-switcher privacy screen, profile-scoped local search index, and zero telemetry.</p>
       </article>
     </section>
 
     <section class="card">
-      <h2 data-lang="fr">Gratuit + DiskDock Pro (achat unique)</h2>
-      <h2 data-lang="en">Free + DiskDock Pro (One-Time Purchase)</h2>
-      <p data-lang="fr">DiskDock est gratuit pour 1 NAS Synology DSM 7 complet (LAN, VPN, QuickConnect, 2FA, Face ID, lecteurs intégrés, Fichiers.app et 3 scans OCR). L'option facultative <strong>DiskDock Pro (5,99 EUR, achat unique à vie, sans abonnement)</strong> débloque le multi-NAS illimité, WebDAV, S3, le double panneau iPad / iPhone Duo, l'OCR illimité et Apple Intelligence.</p>
-      <p data-lang="en">DiskDock is free for 1 full Synology DSM 7 NAS (LAN, VPN, QuickConnect, 2FA, Face ID, built-in viewers, Files.app, and 3 OCR scans). The optional <strong>DiskDock Pro one-time lifetime unlock (5.99 EUR, no subscription)</strong> adds unlimited multi-NAS, WebDAV, S3, iPad &amp; iPhone Duo dual-pane, unlimited OCR, and on-device Apple Intelligence.</p>
+      <h2 data-lang="fr">Version gratuite et DiskDock Pro</h2>
+      <h2 data-lang="en">Free Version and DiskDock Pro</h2>
+      <p data-lang="fr">DiskDock est utilisable gratuitement avec un NAS Synology DSM 7 (LAN, VPN, QuickConnect, 2FA, Face ID, navigation, lecteurs intégrés dont les BD CBZ/CBR, accès Fichiers et 3 scans OCR). L'achat intégré facultatif <strong>DiskDock Pro (achat unique, sans abonnement, tarif local affiché dans l'App Store)</strong> ajoute le multi-NAS illimité, WebDAV, S3, le double panneau adaptatif, l'OCR illimité et les résumés locaux Apple Intelligence. Chaque membre conserve toujours ses propres identifiants, fichiers et repères de lecture.</p>
+      <p data-lang="en">DiskDock is free to use with one Synology DSM 7 NAS (LAN, VPN, QuickConnect, 2FA, Face ID, browsing, built-in viewers including CBZ/CBR comics, Files import, and 3 OCR scans). The optional <strong>DiskDock Pro one-time purchase (no subscription; local price shown in the App Store)</strong> unlocks unlimited multi-NAS, WebDAV, S3, adaptive dual-pane, unlimited OCR scans, and on-device Apple Intelligence summaries. Each person always keeps their own credentials, files, and reading state.</p>
     </section>
 
     <section class="card">
       <h2 data-lang="fr">Contact &amp; Assistance</h2>
       <h2 data-lang="en">Contact &amp; Support</h2>
-      <p data-lang="fr">Une question, un besoin d'aide ou un retour sur DiskDock ? Écrivez directement à <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a> ou consultez la <a href="support.html">page d'assistance</a>.</p>
+      <p data-lang="fr">Une question, un besoin d'aide ou un retour sur DiskDock ? Écrivez à <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a> ou consultez la <a href="support.html">page d'assistance</a>.</p>
       <p data-lang="en">Questions, help requests, or feedback about DiskDock? Email <a href="mailto:infos@kenjidev.com">infos@kenjidev.com</a> or visit the <a href="support.html">support page</a>.</p>
     </section>
 
@@ -101,11 +113,13 @@
       var stored = localStorage.getItem('dd-lang');
       if (stored === 'en' || (!stored && navigator.language && navigator.language.toLowerCase().startsWith('en'))) {
         document.body.classList.add('lang-en');
+        document.documentElement.lang = 'en';
         btn.textContent = 'FR';
       }
       btn.addEventListener('click', function () {
         var isEn = document.body.classList.toggle('lang-en');
         localStorage.setItem('dd-lang', isEn ? 'en' : 'fr');
+        document.documentElement.lang = isEn ? 'en' : 'fr';
         btn.textContent = isEn ? 'FR' : 'EN';
       });
     })();
