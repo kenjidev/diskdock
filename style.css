@@ -62,7 +62,8 @@ nav{min-height:5.25rem;gap:3.2rem;font-weight:550;letter-spacing:-.012em;min-wid
 .tools{margin-left:auto;gap:.9rem;flex:none}
 #lang{font-size:.92em;letter-spacing:.02em;padding-inline:.35rem}
 #menu{display:none}
-.home{background:#1b334d;isolation:isolate}
+.home{background:#1b334d;display:flex;flex-direction:column;min-height:100dvh;isolation:isolate}
+.home>main{margin-block:auto}
 .home>header,.home>footer,.caption,.title{color:#ffffff;--ring:#ffffff;text-shadow:0 1px 9px #0e1a304a}
 .home .brand span,.landscape{display:none}
 .home .brand svg{color:#ffffff}
@@ -75,7 +76,7 @@ nav{min-height:5.25rem;gap:3.2rem;font-weight:550;letter-spacing:-.012em;min-wid
 .home:has(#photo20.active,#photo9.active,#photo11.active,#photo3.active) .landscape:after{background:linear-gradient(#0b1936ad,#101d39a1 29%,#13213c30 59%,#0a1a33ad 84%,#061125de)}
 .caption button,nav a,.tools button,.title p{text-shadow:inherit}
 
-.stage{display:flex;flex-direction:column;align-items:center;padding:clamp(.65rem,calc(12vh - 4.65rem),4rem) 0 2rem;min-height:calc(100svh - 5.25rem)}
+.stage{display:flex;flex-direction:column;align-items:center;padding-block:.5rem}
 .title{text-align:center;padding:0 1rem;margin-bottom:clamp(2rem,5.1vh,4.25rem);max-width:100%}
 h1{font-size:clamp(2.4rem,6.6vw,5rem);line-height:1.06;font-weight:700;letter-spacing:-.055em}
 .title h1{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:clamp(4.2rem,min(8.7vw,12vh),8.6rem);line-height:1;letter-spacing:-.058em;font-weight:700;margin-right:.05em}
@@ -139,7 +140,7 @@ h1{font-size:clamp(2.4rem,6.6vw,5rem);line-height:1.06;font-weight:700;letter-sp
 .wallbar .icon{border:1px solid #ffffff59;background:#2c354640;backdrop-filter:blur(12px);width:2.35rem;height:2.35rem;min-height:0}
 .wallbar .icon:hover{background:#fff3}
 footer{gap:1.2rem 1.6rem;font-size:.9rem;color:var(--dim);padding-block:1.7rem;border-top:1px solid var(--line);flex-wrap:wrap}
-.home>footer{border-color:#fff4}
+.home>footer{border-color:#fff4;padding-block:.32rem}
 footer>span{margin-right:auto}
 #credits{min-height:2.6rem}
 
@@ -192,6 +193,20 @@ details p:last-child{padding-bottom:1.15rem}
 .spread>div{min-width:0}
 .spread img{height:100%;width:100%;object-fit:cover;border-radius:.9rem;display:block}
 .spread h2{margin-top:0}
+.product{width:min(91%,62rem)}
+.product>h1,.product>h2,.product>p,.product>.spread,.gallery>h2,.gallery>p{max-width:44rem}
+.gallery{margin:2.2rem 0 2.6rem;min-width:0}
+.gallery>h2{margin-top:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.2rem),1fr));gap:1.15rem;margin-top:1.25rem;min-width:0}
+.shot-card{margin:0;display:flex;flex-direction:column;gap:.65rem;padding:.75rem;border-radius:1.2rem;border:1px solid var(--line);background:var(--fill);min-width:0}
+@media(min-width:48rem){.shot-card.wide{grid-column:span 2}}
+.shot{width:100%;padding:0;border-radius:.85rem;overflow:hidden;background:var(--page);border:1px solid var(--line);display:block}
+.shot img{display:block;width:100%;height:auto;max-height:24rem;object-fit:contain;margin-inline:auto}
+.shot-card.wide .shot img{max-height:24rem}
+.shot-card figcaption{display:flex;flex-direction:column;gap:.2rem;font-size:.92rem;line-height:1.42;color:var(--dim);min-width:0;overflow-wrap:anywhere}
+.shot-card figcaption strong{color:var(--text);font-size:.98rem;font-weight:620;letter-spacing:-.018em}
+dialog.shot-zoom{width:min(54rem,95vw)}
+#panel .zoom-shot{max-height:74dvh;width:auto;max-width:100%;margin:0 auto;border-radius:.85rem;border:1px solid var(--line)}
 
 dialog{background:var(--page);border:1px solid var(--line);box-shadow:0 12px 58px #06101e44;color:var(--text);border-radius:1.55rem;padding:0;width:min(34rem,94vw);max-width:96vw;max-height:91dvh;overflow:auto;overscroll-behavior:contain}
 body:has(dialog[open]){overflow:hidden}
@@ -223,9 +238,8 @@ dialog .icon{background:var(--fill);width:2.55rem}
 .notice{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--text);color:var(--page);border-radius:1rem;max-width:94vw;width:max-content;padding:.82rem 1.16rem;box-shadow:0 3px 14px #0001;pointer-events:none;z-index:30}
 .notice:empty{display:none}
 
-@media(min-width:56.01rem) and (max-height:850px){
+@media(min-width:56.01rem) and (max-height:936px){
   nav{min-height:4.15rem}
-  .stage{min-height:calc(100svh - 4.15rem);padding:1vh 0 .65rem}
   .title{margin-bottom:3.85vh}
   .title h1{font-size:clamp(4rem,10.6vh,5.9rem)}
   .title p{margin-top:.34rem;font-size:1.28rem}
@@ -241,8 +255,18 @@ dialog .icon{background:var(--fill);width:2.55rem}
   .filebox{min-height:18.8rem;max-height:22rem}
 }
 @media(min-height:1050px) and (min-width:1100px){
-  .stage{padding-top:7.5vh}
   .title{margin-bottom:6vh}
+}
+@media(min-width:56.01rem) and (max-height:765px){
+  .home nav{min-height:3.5rem}
+  .stage{padding:0 0 .25rem}
+  .title{margin-bottom:1rem}
+  .title h1{font-size:4rem}
+  .side-head{margin-bottom:.2rem}
+  #side{padding-block:.45rem}
+  .sub{margin-top:.5rem}
+  #files{margin-block:.65rem .16rem}
+  .filebox{min-height:18rem}
 }
 @container screen (max-width:65rem){
   nav{gap:1.8rem}
@@ -252,7 +276,8 @@ dialog .icon{background:var(--fill);width:2.55rem}
   .status,.bar{margin-inline:1.22rem}
 }
 @container screen (max-width:56rem){
-  .stage{min-height:calc(100svh - 4.5rem);padding-block:3.3vh 1rem}
+  .home>footer>span{width:auto}
+  .home>footer{gap:0 .9rem}
   nav{min-height:4.5rem;gap:1rem}
   .tools{gap:.4rem}
   #menu{display:flex}
@@ -281,8 +306,10 @@ dialog .icon{background:var(--fill);width:2.55rem}
   .brand svg{width:2.16rem}
   nav{min-height:3.9rem;gap:.4rem}
   .tools{gap:.54rem}
-  .stage{min-height:calc(100svh - 3.9rem);padding-block:2.4vh 1.4rem}
-  .title{margin-bottom:3.75vh}
+  .home>footer{justify-content:center;gap:0 .83rem;padding-block:.15rem}
+  .home>footer>span{margin-right:0}
+  .home>footer a{padding-block:.6rem}
+  .title{margin-bottom:2.4vh}
   .title h1{font-size:min(15.2vw,4.35rem)}
   .title p{font-size:1rem;text-wrap:balance;max-width:23em;letter-spacing:-.02em}
   .hero{width:94%}
@@ -294,15 +321,19 @@ dialog .icon{background:var(--fill);width:2.55rem}
   .picker button,.picker button[aria-pressed=false]{font-size:1rem;width:2.55rem;color:var(--blue)}
   .picker button[aria-pressed=true]{display:none}
   #find{margin:.7rem .75rem 0;padding-left:.6rem}
-  #files{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:.5rem;margin:.75rem .45rem}
-  .art{font-size:min(.97rem,3vw);margin-bottom:.58rem}
-  .tile{padding:.52rem .25rem}
+  #files{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:.38rem;margin:.45rem}
+  .art{font-size:min(.97rem,3vw);margin-bottom:.32rem}
+  .tile{padding:.22rem .25rem}
+  @media(max-height:839px){
+    .title{margin-bottom:.75rem}
+    .stage{padding-block:.25rem}
+  }
   .tile b{font-size:.84rem;font-weight:550;letter-spacing:-.025em}
   .tile small{font-size:.75rem}
   .list #files{margin-inline:.72rem}
   .list .tile{gap:.55rem}
   .status{margin:0 1rem;min-height:2.8rem}
-  .filebox{max-height:max(25.5rem,107vw);min-height:23rem}
+  .filebox{max-height:max(25.5rem,107vw);min-height:22rem;flex:0 1 auto}
   .caption{padding:.6rem .4rem 0;gap:.25rem;font-size:.83rem;flex-wrap:wrap}
   #wall{display:none}
   #help{padding:0 .2rem}
@@ -313,7 +344,7 @@ dialog .icon{background:var(--fill);width:2.55rem}
   footer{font-size:.86rem}
 }
 @container screen (max-width:29rem){
-  .art{font-size:min(.97rem,3vw)}
+  @media(max-height:839px){.art{font-size:min(.97rem,2.77vw)}}
   .side-head{padding-left:.2rem}
   .side-head strong{min-width:0;overflow-wrap:anywhere}
   #panel .buttons{grid-template-columns:1fr}
@@ -321,6 +352,7 @@ dialog .icon{background:var(--fill);width:2.55rem}
   .inside,.intro,.inside a{overflow-wrap:anywhere}
 }
 @container screen (max-width:23rem){
+  .filebox{max-height:none}
   #files{grid-template-columns:repeat(2,minmax(0,1fr))}
   .art{font-size:min(.8rem,4.2vw)}
   .bar{flex-wrap:wrap;row-gap:.2rem}
@@ -339,7 +371,6 @@ dialog .icon{background:var(--fill);width:2.55rem}
   .title p{font-size:1rem}
   .title h1{font-size:17vw}
   nav .tools{gap:.15rem}
-  .filebox{max-height:27rem}
   #help{flex-wrap:wrap;text-align:left}
   #help .i:last-child{display:none}
 }

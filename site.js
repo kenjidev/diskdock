@@ -127,6 +127,10 @@
     for (const el of document.querySelectorAll('[data-label]')) {
       applyLabel(el);
     }
+    for (const img of document.querySelectorAll('img[data-alt]')) {
+      const parts = img.dataset.alt.split('|');
+      img.alt = pick(parts[0], parts[1] || parts[0]);
+    }
     if (langBtn) {
       // Action label explicitly describes switching to the other language.
       setLocalizedLabel(langBtn, 'Switch to English', 'Passer en français');
@@ -506,6 +510,7 @@
     function closeDialog() {
       const audio = panel.querySelector('audio');
       if (audio) audio.pause();
+      modal.classList.remove('shot-zoom');
       if (modal.open) modal.close();
       panel.replaceChildren();
       if (document.activeElement === document.body) {
@@ -936,6 +941,25 @@
           link.rel = 'noreferrer';
           panel.append(link);
         }
+      });
+    }
+
+    for (const shotBtn of document.querySelectorAll('.shot')) {
+      shotBtn.addEventListener('click', () => {
+        const img = shotBtn.querySelector('img');
+        const card = shotBtn.closest('.shot-card');
+        if (!img || !card) return;
+        const titleEl = card.querySelector('figcaption strong [lang="' + root.lang + '"]');
+        const descEl = card.querySelector('figcaption > span > [lang="' + root.lang + '"]');
+        showDialog(titleEl ? titleEl.textContent : 'DiskDock');
+        modal.classList.add('shot-zoom');
+        const full = document.createElement('img');
+        full.className = 'zoom-shot';
+        full.src = img.getAttribute('src') || '';
+        full.alt = img.alt || '';
+        full.decoding = 'async';
+        panel.append(full);
+        if (descEl) para(descEl.textContent, 'props');
       });
     }
 
